@@ -224,7 +224,7 @@
     }
     @keyframes pulse { 0%, 100% { scale: 1; } 50% { scale: 1.05; } }
 
-    /* ===== TEST PREP (6.11) ===== */
+    /* ===== TEST PREP ===== */
     .test-banner {
       width: 100%; max-width: 760px; margin-bottom: 16px; padding: 20px 18px 18px;
       border-radius: 30px; position: relative; overflow: hidden;
@@ -527,6 +527,43 @@
     }
 
     /* ===== RESPONSIVE ===== */
+
+    /* ===== Bubble swap mini-game (after every 4 test exercises) ===== */
+    .bubble-game { width: 100%; display: flex; flex-direction: column; align-items: center; position: relative; }
+    .bubble-head { display: flex; align-items: center; justify-content: space-between; width: 100%; max-width: 420px; gap: 10px; }
+    .bubble-title { font-weight: 800; font-size: 1.3em; color: var(--primary); }
+    .bubble-count { font-weight: 800; font-size: 1.2em; background: #FFF4C2; color: #8A6500; padding: 4px 14px; border-radius: 30px; box-shadow: 0 3px 0 #E8D48A; }
+    .bubble-help { color: var(--text-light); font-weight: 600; font-size: 0.92em; text-align: center; margin: 6px 0 8px; }
+    .bubble-timer { width: 100%; max-width: 420px; height: 12px; background: var(--line); border-radius: 10px; overflow: hidden; margin-bottom: 10px; direction: ltr; }
+    .bubble-timer-bar { height: 100%; width: 100%; background: linear-gradient(90deg, #2ECC71, #FFB800); border-radius: 10px; transition: width 0.1s linear; }
+    .bubble-timer-bar.low { background: linear-gradient(90deg, #FF5A5F, #FF7AA2); }
+    .bubble-board { position: relative; direction: ltr; touch-action: none; user-select: none; -webkit-user-select: none;
+      background: linear-gradient(160deg, #E3F4FF, #EDE9FF); border-radius: 24px; box-shadow: inset 0 0 0 3px #fff, 0 6px 0 #D5D0EE; overflow: hidden; }
+    .bubble { position: absolute; top: 0; left: 0; padding: 4px; border: none; background: none; cursor: pointer;
+      transition: transform 0.22s cubic-bezier(.3,1.3,.6,1); -webkit-tap-highlight-color: transparent; font-family: var(--font); }
+    .bubble-in { width: 100%; height: 100%; border-radius: 50%; display: flex; align-items: center; justify-content: center; overflow: hidden;
+      background: radial-gradient(circle at 30% 25%, #fff 0%, #fff 22%, #F3F8FF 60%, #CFE6FF 100%);
+      box-shadow: inset -4px -6px 10px rgba(90,120,200,0.25), 0 3px 0 rgba(90,100,180,0.25); pointer-events: none;
+      transition: transform 0.15s, box-shadow 0.15s, opacity 0.25s; }
+    .bubble.form-word .bubble-in { background: radial-gradient(circle at 30% 25%, #fff 0%, #FFF7D6 30%, #FFE08A 100%); box-shadow: inset -4px -6px 10px rgba(200,150,0,0.25), 0 3px 0 rgba(180,140,0,0.3); }
+    .bubble.selected .bubble-in { transform: scale(1.1); box-shadow: 0 0 0 4px var(--primary), 0 0 18px rgba(108,92,231,0.6); }
+    .bubble.pop .bubble-in { transform: scale(1.45); opacity: 0; }
+    .bubble.nope .bubble-in { animation: bubbleNope 0.3s; }
+    @keyframes bubbleNope { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+    .bubble-word { direction: ltr; font-weight: 800; color: #3A2E00; line-height: 1; white-space: nowrap; }
+    .bubble-emoji { line-height: 1; }
+    .bubble-pic { width: 70%; height: 60%; }
+    .bubble-swatch { width: 62%; height: 62%; display: inline-block; }
+    .bubble-over { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+      background: rgba(255,255,255,0.88); border-radius: 24px; z-index: 5; animation: bubbleOverIn 0.3s; text-align: center; }
+    @keyframes bubbleOverIn { from { opacity: 0; transform: scale(0.9); } }
+    .bubble-over-emoji { font-size: 3.4em; }
+    .bubble-over-title { font-weight: 800; font-size: 1.5em; color: var(--primary); }
+    .bubble-over-sub { font-weight: 700; color: var(--text-light); }
+    .missing-word { direction: ltr; font-weight: 800; font-size: 2.4em; letter-spacing: 3px; color: var(--primary); }
+    .missing-word .gap { display: inline-block; min-width: 0.8em; border-bottom: 5px solid var(--accent); color: transparent; margin: 0 2px; }
+    .option-text.letter { direction: ltr; font-size: 2em; font-weight: 800; }
+
     @media (max-width: 560px) {
       .hero-title { font-size: 1.9em; }
       .hero-mascots { font-size: 2.6em; }
@@ -561,7 +598,7 @@
   <div class="hero">
     <div class="hero-mascots"><span>🦉</span><span>📄</span><span>📚</span></div>
     <div class="hero-title">לומדים אנגלית 3!</div>
-    <div class="hero-sub">Learn English 3.0 — Test 6.11 practice + Units 1+2 words!</div>
+    <div class="hero-sub">Learn English 3.0 — Test words + bubble game + Units 1+2!</div>
   </div>
 
   <section class="test-banner" id="test-banner">
@@ -569,18 +606,17 @@
       <div class="test-icon">📝</div>
       <div>
         <div class="test-title">מתכוננים למבחן באנגלית!</div>
-        <div class="test-sub">יום שישי 6.11 · המילים של תרגיל 23</div>
+        <div class="test-sub">אוצר המילים המעודכן מהמורה · תמונה, מילה וצלילי האותיות</div>
       </div>
-      <div class="countdown" id="countdown"></div>
     </div>
     <div class="test-facts">
-      <div class="fact">🔤 <b id="test-word-count">24</b> מילים</div>
+      <div class="fact">🔤 <b id="test-word-count">72</b> מילים</div>
       <div class="fact">🎲 <b>20</b> שאלות מעורבות</div>
-      <div class="fact">📚 מתוך מאגר של <b>50</b> שאלות</div>
-      <div class="fact">👂🔤🖼️🇬🇧 כל סוגי המשחקים</div>
+      <div class="fact">✍️ <b>4</b> תרגילים ← 🫧 <b>20</b> שניות משחק בועות</div>
+      <div class="fact">🔡 חדש: אות חסרה (B_d)</div>
     </div>
     <div class="test-actions">
-      <button class="test-btn" id="test-btn">🚀 תרגול מבחן — 20 שאלות</button>
+      <button class="test-btn" id="test-btn">🚀 תרגול מבחן + משחק בועות</button>
     </div>
     <details class="word-rows" id="word-rows">
       <summary>📖 הצגת המילים למבחן (לחצו על מילה כדי לשמוע)</summary>
@@ -687,6 +723,7 @@ const PICS = {
   roof: SVG(`${GROUND}<rect x="30" y="52" width="60" height="40" fill="#E9E6F2" stroke="#C9C4DD" stroke-width="2"/><rect x="53" y="68" width="14" height="24" fill="#D5D0E6"/><polygon points="18,54 60,18 102,54" fill="#E53935" stroke="#B71C1C" stroke-width="3" stroke-linejoin="round"/><path d="M112 4 L92 20" stroke="#FFB800" stroke-width="5" stroke-linecap="round"/><path d="M92 20 L94 10 M92 20 L102 18" stroke="#FFB800" stroke-width="5" stroke-linecap="round"/>`),
   glue: SVG(`<rect x="44" y="34" width="32" height="58" rx="8" fill="#FFFFFF" stroke="#8E8AB0" stroke-width="3"/><rect x="44" y="52" width="32" height="22" fill="#FF7043"/><text x="60" y="68" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" font-size="10" fill="#fff">GLUE</text><path d="M52 34 L56 16 L64 16 L68 34 Z" fill="#FFB800" stroke="#C68A00" stroke-width="2" stroke-linejoin="round"/><rect x="57" y="8" width="6" height="9" rx="2" fill="#FFB800"/>`),
   poster: SVG(`<line x1="60" y1="2" x2="60" y2="10" stroke="#8E8AB0" stroke-width="3"/><circle cx="60" cy="10" r="4" fill="#E53935"/><rect x="24" y="12" width="72" height="84" rx="4" fill="#FFF4C2" stroke="#C9A227" stroke-width="3"/><circle cx="60" cy="40" r="14" fill="#FFB800"/><rect x="34" y="62" width="52" height="7" rx="3" fill="#6C5CE7"/><rect x="40" y="75" width="40" height="6" rx="3" fill="#A29BFE"/>`),
+  big: SVG(`${GROUND}<text x="8" y="86" font-size="74">🦆</text><text x="90" y="88" font-size="20">🦆</text>`),
   fall: SVG(`${GROUND}<rect x="6" y="40" width="8" height="52" rx="2" fill="#6D4C41"/><rect x="10" y="62" width="64" height="16" rx="4" fill="#5C6BC0"/><rect x="16" y="52" width="20" height="11" rx="5" fill="#fff" stroke="#C9C4DD" stroke-width="2"/><rect x="66" y="78" width="6" height="14" fill="#6D4C41"/><rect x="12" y="78" width="6" height="14" fill="#6D4C41"/><text x="88" y="70" font-size="34" transform="rotate(140 88 58)">🐒</text><path d="M70 22 Q92 18 100 40" fill="none" stroke="#B9B4D6" stroke-width="3" stroke-dasharray="4 4"/>`),
 };
 
@@ -814,34 +851,84 @@ const UNIT_TOPICS = [
   },
 ].map(t => ({ ...t, unit: true, isNew: true }));
 
-// ---------- TEST 6.11 (exercise 23) ----------
-// The exact words from the teacher's message, kept in the same 6 rows.
-const TEST_DATE = new Date(2026, 10, 6); // 6 November 2026 (month is 0-based)
-const EXTRA_WORDS = [
-  { emoji: "6️⃣", en: "Six", he: "שש" },
+// ---------- TEST VOCABULARY (teacher's updated "Vocabulary" PDF) ----------
+// The exact words from the PDF, kept page by page. `short` is the bubble-game label.
+const C = id => { const c = colorById(id); return { en: c.en, he: c.he, color: c.id }; };
+const TEST_WORD_ROWS = [
+  [
+    { emoji: "📖", en: "Read", he: "לקרוא" },
+    { emoji: "🐘", en: "Elephant", he: "פיל" },
+    { emoji: "🏁", en: "End", he: "סוף" },
+    { emoji: "👧", en: "Girl", he: "ילדה" },
+    { emoji: "👩", en: "Woman", he: "אישה" },
+    { emoji: "👦", en: "Boy", he: "ילד" },
+    { emoji: "🥚", en: "Egg", he: "ביצה" },
+    { emoji: "⭐", en: "Star", he: "כוכב" },
+    { emoji: "🛑", en: "Stop", he: "עצור" },
+    { emoji: "📝", en: "Test", he: "מבחן" },
+    { emoji: "📚", en: "Library", he: "ספרייה" },
+    { emoji: "🐍", en: "Snake", he: "נחש" },
+    { emoji: "☎️", en: "Telephone", he: "טלפון" },
+    { emoji: "🗣️", en: "Talk", he: "לדבר" },
+    { emoji: "📺", en: "Television", he: "טלוויזיה" },
+    { emoji: "🍎", en: "Apple", he: "תפוח" },
+    { emoji: "🐜", en: "Ant", he: "נמלה" },
+    { emoji: "🐊", en: "Alligator", he: "תנין" },
+    { emoji: "🙋", en: "Ask", he: "לשאול" },
+    { emoji: "🔥", en: "Campfire", he: "מדורה" },
+    { emoji: "🤡", en: "Clown", he: "ליצן" },
+    { emoji: "🖍️", en: "Crayons", he: "צבעי פסטל" },
+    { emoji: "👶", en: "Baby", he: "תינוק" },
+    { emoji: "🐱", en: "Cat", he: "חתול" },
+    { emoji: "🛏️", en: "Bed", he: "מיטה" },
+    { pic: "big", en: "Big", he: "גדול" },
+    { emoji: "✂️", en: "Scissors", he: "מספריים" },
+    { emoji: "🚌", en: "Bus", he: "אוטובוס" },
+    { pic: "poster", en: "Poster", he: "פוסטר" },
+    { emoji: "📏", en: "Ruler", he: "סרגל" },
+    { emoji: "🖊️", en: "Pen", he: "עט" },
+  ],
+  [
+    { pic: "glue", en: "Glue", he: "דבק" },
+    { emoji: "🎒", en: "Bag", he: "תיק" },
+    { emoji: "📄", en: "Paper", he: "נייר" },
+    { emoji: "📕", en: "Book", he: "ספר" },
+    { emoji: "🪑", en: "Chair", he: "כיסא" },
+    { pic: "desk", en: "Desk", he: "שולחן כתיבה" },
+    { emoji: "🧑‍🏫", en: "Teacher", he: "מורה" },
+    { emoji: "🧑‍🎓", en: "Pupil", he: "תלמיד" },
+    { emoji: "🏫", en: "School", he: "בית ספר" },
+    { pic: "near", en: "Near / Next to", short: "Near", say: "Near, next to", he: "ליד" },
+    { pic: "on", en: "On", he: "על" },
+    { pic: "under", en: "Under", he: "מתחת" },
+    { pic: "in", en: "In", he: "בתוך" },
+    { pic: "classroom", en: "Classroom", he: "כיתה" },
+    { emoji: "✏️", en: "Pencil", he: "עיפרון" },
+    { emoji: "😀", en: "Happy", he: "שמח" },
+    { emoji: "😢", en: "Sad", he: "עצוב" },
+    { emoji: "😡", en: "Mad", he: "כועס" },
+    { emoji: "😲", en: "Surprised", he: "מופתע" },
+    { emoji: "😨", en: "Afraid", he: "מפחד" },
+    C("brown"), C("black"), C("pink"), C("blue"), C("yellow"), C("red"), C("purple"),
+  ],
+  [
+    C("white"), C("orange"), C("green"),
+    { emoji: "🏠", en: "House", he: "בית" },
+    { pic: "roof", en: "Roof", he: "גג" },
+    { emoji: "🚪", en: "Door", he: "דלת" },
+    { emoji: "🪟", en: "Window", he: "חלון" },
+    { emoji: "🏡", en: "Yard", he: "חצר" },
+    { emoji: "🛝", en: "Play", he: "לשחק" },
+    { emoji: "⚽", en: "Ball", he: "כדור" },
+    { emoji: "🧑‍🤝‍🧑", en: "Friend", he: "חבר" },
+    { emoji: "🆘", en: "Help", he: "עזרה" },
+    { emoji: "🌳", en: "Tree", he: "עץ" },
+    { emoji: "🎂", en: "Cake", he: "עוגה" },
+  ],
 ];
-const TEST_ROWS = [
-  ["Sad", "Fall off", "Six", "Stand up"],
-  ["House", "Help", "Baby", "Happy"],
-  ["Window", "On", "White", "Doctor"],
-  ["Bed", "Green", "Girl", "Near"],
-  ["Pink", "Roof", "Yard", "Purple"],
-  ["Mother", "In", "Monkey", "Door"],
-];
-function findUnitWord(en) {
-  const key = en.toLowerCase();
-  for (const t of UNIT_TOPICS) {
-    const w = t.words.find(w => w.en.toLowerCase() === key || w.en.toLowerCase().split(' / ')[0] === key);
-    if (w) return { ...w, en, say: w.say && key !== w.en.toLowerCase() ? en : w.say };
-  }
-  const extra = EXTRA_WORDS.find(w => w.en.toLowerCase() === key);
-  if (extra) return { ...extra };
-  throw new Error('Missing test word: ' + en);
-}
-const TEST_WORD_ROWS = TEST_ROWS.map(row => row.map(findUnitWord));
 const TEST_WORDS = TEST_WORD_ROWS.flat();
 const TEST_TOPIC = {
-  id: "test-nov", nameHe: "מבחן 6.11", nameEn: "Test 6.11", icon: "📝",
+  id: "test-vocab", nameHe: "אוצר מילים למבחן", nameEn: "Test Words", icon: "📝",
   words: TEST_WORDS, unit: true, test: true,
 };
 
@@ -959,50 +1046,27 @@ const MODES = [
   { id: "unit-word-to-pic",  icon: "🔤", nameHe: "מילה ← תמונה",    descHe: "רואים מילה באנגלית ובוחרים את התמונה הנכונה" },
   { id: "unit-pic-to-word",  icon: "🖼️", nameHe: "תמונה ← מילה",    descHe: "רואים רק תמונה ובוחרים את המילה באנגלית" },
   { id: "unit-en-to-he",     icon: "🇬🇧", nameHe: "אנגלית ← עברית", descHe: "רואים מילה באנגלית ובוחרים את התרגום בעברית" },
+  { id: "missing-letter",    icon: "🔡", nameHe: "אות חסרה",         descHe: "שומעים את המילה ובוחרים את האות החסרה (B_d)" },
 ];
 // Mixed mode: every question is a random one of the 4 games (like the real test)
-const MIX_MODE = { id: "mix", icon: "🎲", nameHe: "מעורב — כמו במבחן", descHe: "כל שאלה היא משחק אחר: שומעים, תמונה, מילה או עברית" };
+const MIX_MODE = { id: "mix", icon: "🎲", nameHe: "מעורב — כמו במבחן", descHe: "כל שאלה היא משחק אחר: שומעים, תמונה, מילה, עברית או אות חסרה" };
 const modeById = id => MODES.find(m => m.id === id) || MIX_MODE;
 
 const WORDS_PER_ROUND = 10;
 const ROUND_OPTIONS = [1, 3, 5];
 
-// Test practice: a fixed bank of 50 questions (word × game type) built from the
-// 24 test words; every practice run picks 20 of them, mixing all game types.
-const TEST_BANK_SIZE = 50;
+// Test practice: 20 mixed questions per run. Words practised the least so far
+// come first, so a few runs cover the whole list. After every 4 exercises
+// there is a 20-second bubble game with the words just practised.
 const TEST_QUESTIONS = 20;
-function seededRandom(seed) {
-  return function () {
-    seed |= 0; seed = seed + 0x6D2B79F5 | 0;
-    let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
-    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
-    return ((t ^ t >>> 14) >>> 0) / 4294967296;
-  };
-}
-function buildTestBank() {
-  const rng = seededRandom(20261106);
-  const combos = [];
-  TEST_WORDS.forEach(word => MODES.forEach(m => combos.push({ word, modeId: m.id })));
-  for (let i = combos.length - 1; i > 0; i--) {
-    const j = Math.floor(rng() * (i + 1));
-    [combos[i], combos[j]] = [combos[j], combos[i]];
-  }
-  // Every word appears at least once, then fill up to 50 with more combos
-  const bank = [];
-  const seenWord = new Set();
-  combos.forEach(c => { if (!seenWord.has(c.word.en)) { seenWord.add(c.word.en); bank.push(c); } });
-  combos.forEach(c => { if (bank.length < TEST_BANK_SIZE && !bank.includes(c)) bank.push(c); });
-  return bank.slice(0, TEST_BANK_SIZE);
-}
-const TEST_BANK = buildTestBank();
+const EXERCISES_PER_GAME = 4;
+const BUBBLE_SECONDS = 20;
 function pickTestQuestions() {
-  const pool = shuffleArray([...TEST_BANK]);
-  const picked = [];
-  const used = new Set();
-  // Prefer 20 different words, then fill from what is left
-  pool.forEach(c => { if (picked.length < TEST_QUESTIONS && !used.has(c.word.en)) { used.add(c.word.en); picked.push(c); } });
-  pool.forEach(c => { if (picked.length < TEST_QUESTIONS && !picked.includes(c)) picked.push(c); });
-  return shuffleArray(picked);
+  const seen = store.seen || {};
+  const words = shuffleArray([...TEST_WORDS]).sort((a, b) => (seen[a.en] || 0) - (seen[b.en] || 0));
+  return shuffleArray(words.slice(0, TEST_QUESTIONS).map(word => ({
+    word, modeId: MODES[Math.floor(Math.random() * MODES.length)].id,
+  })));
 }
 
 // ============================================================
@@ -1025,6 +1089,10 @@ let advanceTimer = null;
 let soundOn = true;
 let isTestRun = false;
 let missedWords = [];
+let recentWords = [];
+let lastBubbleAt = 0;
+let bubbleActive = false;
+let bubbleRun = 0;
 
 // ============================================================
 //  STORAGE (best scores, sound pref) — optional, never required
@@ -1075,6 +1143,7 @@ const sfx = {
   correct: () => { tone(660, 0, 0.12, 'triangle'); tone(880, 0.1, 0.18, 'triangle'); },
   wrong:   () => { tone(220, 0, 0.18, 'sawtooth', 0.08); tone(180, 0.15, 0.22, 'sawtooth', 0.08); },
   tap:     () => tone(520, 0, 0.06, 'sine', 0.1),
+  pop:     () => { tone(880, 0, 0.07, 'sine', 0.15); tone(1320, 0.05, 0.1, 'sine', 0.12); },
   win:     () => [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.12, 0.25, 'triangle')),
 };
 
@@ -1121,24 +1190,13 @@ function wordChip(word) {
 //  WELCOME SCREEN
 // ============================================================
 function buildTestBanner() {
-  // Countdown to the test
-  const today = new Date();
-  const start = new Date(today.getFullYear(), today.getMonth(), today.getDate());
-  const days = Math.round((TEST_DATE - start) / 86400000);
-  const cd = document.getElementById('countdown');
-  cd.classList.remove('today', 'past');
-  if (days > 1)        cd.textContent = `⏳ עוד ${days} ימים למבחן`;
-  else if (days === 1) cd.textContent = '⏳ המבחן מחר!';
-  else if (days === 0) { cd.textContent = '🎯 המבחן היום! בהצלחה!'; cd.classList.add('today'); }
-  else                 { cd.textContent = '✅ ממשיכים לתרגל!'; cd.classList.add('past'); }
-
   document.getElementById('test-word-count').textContent = TEST_WORDS.length;
 
   const list = document.getElementById('word-rows-list');
   list.innerHTML = '';
   TEST_WORD_ROWS.forEach((row, i) => {
     const line = el('div', 'word-row');
-    line.appendChild(el('span', 'row-label', `שורה ${i + 1}`));
+    line.appendChild(el('span', 'row-label', `עמוד ${i + 1}`));
     row.forEach(w => line.appendChild(wordChip(w)));
     list.appendChild(line);
   });
@@ -1273,6 +1331,28 @@ function makeQuestion(item) {
   } else if (modeId === 'unit-pic-to-word') {
     prompt.innerHTML = `${visualHtml(word, 'prompt')}<div class="prompt-question">מה זה באנגלית?</div>`;
     optionFor = o => ({ key: o.en, speakEn: sayOf(o), html: `<span class="option-text english">${o.en}</span>` });
+  } else if (modeId === 'missing-letter') {
+    // Hide one letter (a vowel when possible — Bed is with E, not A) and pick it by its sound
+    const text = word.short || word.en;
+    const VOWELS = 'aeiou', CONS = 'bcdfghjklmnprstvwy';
+    const letterIdx = [...text].map((ch, i) => /[a-z]/i.test(ch) ? i : -1).filter(i => i >= 0);
+    const vowelIdx = letterIdx.filter(i => VOWELS.includes(text[i].toLowerCase()));
+    const from = vowelIdx.length && Math.random() < 0.7 ? vowelIdx : letterIdx;
+    const idx = from[Math.floor(Math.random() * from.length)];
+    const right = text[idx].toLowerCase();
+    const group = VOWELS.includes(right) ? VOWELS : CONS;
+    const letters = shuffleArray([right, ...sample([...group].filter(l => l !== right), 3)]);
+    const show = l => idx === 0 ? l.toUpperCase() : l;
+    prompt.innerHTML = `${visualHtml(word, 'prompt')}
+      <div class="missing-word">${text.slice(0, idx)}<span class="gap">_</span>${text.slice(idx + 1)}</div>
+      <div class="prompt-question">איזו אות חסרה? (${word.he})</div>`;
+    prompt.appendChild(speakerButton(sayOf(word), 'en', 'speaker-btn', 'Listen'));
+    autoSpeak = () => speakEnglish(sayOf(word));
+    return {
+      key: right, prompt, autoSpeak, word, modeId,
+      options: letters.map(l => ({ key: l, html: `<span class="option-text letter">${show(l)}</span>` })),
+      answerEn: word.en, answerSay: sayOf(word), answerHe: word.he,
+    };
   } else {
     prompt.innerHTML = `<div class="prompt-word english">${word.en}</div><div class="prompt-question">מה זה בעברית?</div>`;
     prompt.appendChild(speakerButton(sayOf(word), 'en', 'speaker-btn', 'Listen'));
@@ -1294,18 +1374,18 @@ function startGame() {
   if (!selectedTopic || !selectedMode || !selectedRounds) return;
   document.getElementById('confetti-container').innerHTML = '';
   currentRound = 0; score = 0; correctCount = 0; totalAnswered = 0; streak = 0; bestStreak = 0;
-  missedWords = [];
+  missedWords = []; recentWords = []; lastBubbleAt = 0; bubbleActive = false; bubbleRun++;
   const topic = TOPICS.find(t => t.id === selectedTopic);
   const mode = modeById(selectedMode);
   document.getElementById('game-header-title').textContent = isTestRun
-    ? `📝 תרגול מבחן 6.11 · ${TEST_QUESTIONS} שאלות מעורבות`
+    ? `📝 תרגול מבחן · ${EXERCISES_PER_GAME} תרגילים ואז 🫧`
     : `${topic.icon} ${topic.nameHe} · ${mode.nameHe}`;
   updateHud();
   showScreen('game-screen');
   startNextRound();
 }
 
-// Test practice: 20 mixed questions out of the 50-question bank, one round
+// Test practice: 20 mixed questions, with a bubble game after every 4
 function startTest() {
   sfx.tap();
   isTestRun = true;
@@ -1377,11 +1457,13 @@ function handleAnswer(btn, chosenKey, grid) {
   const area = document.getElementById('question-area');
   const isCorrect = chosenKey === q.key;
   totalAnswered++;
+  recentWords.push(q.word);
   grid.classList.add('locked');
 
   if (isCorrect) {
     btn.classList.add('correct');
     correctCount++;
+    if (isTestRun) { store.seen = store.seen || {}; store.seen[q.word.en] = (store.seen[q.word.en] || 0) + 1; saveStore(store); }
     streak++;
     bestStreak = Math.max(bestStreak, streak);
     const points = 10 + (streak >= 3 ? 5 : 0);
@@ -1418,9 +1500,203 @@ function handleAnswer(btn, chosenKey, grid) {
 
 function nextQuestion() {
   clearTimeout(advanceTimer);
-  if (!document.getElementById('game-screen').classList.contains('active')) return;
+  if (bubbleActive || !document.getElementById('game-screen').classList.contains('active')) return;
+  // Test practice: after every 4 exercises, 20 seconds of the bubble game
+  if (isTestRun && totalAnswered > 0 && totalAnswered % EXERCISES_PER_GAME === 0 && lastBubbleAt !== totalAnswered) {
+    lastBubbleAt = totalAnswered;
+    const words = [];
+    [...recentWords.slice(-EXERCISES_PER_GAME), ...shuffleArray([...TEST_WORDS])].forEach(w => {
+      if (words.length < 4 && !words.some(x => x.en === w.en)) words.push(w);
+    });
+    startBubbleGame(words, () => { questionIndex++; showQuestion(); });
+    return;
+  }
   questionIndex++;
   showQuestion();
+}
+
+// ============================================================
+//  BUBBLE GAME — swap two bubbles so that the same word touches
+//  (picture or written word). 2 or more touching bubbles pop.
+// ============================================================
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+function startBubbleGame(words, onDone) {
+  const run = ++bubbleRun;
+  bubbleActive = true;
+  const alive = () => run === bubbleRun;
+  const COLS = 4, ROWS = 5;
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  document.getElementById('progress-text').textContent = `🫧 משחק בועות — ${BUBBLE_SECONDS} שניות!`;
+  document.getElementById('round-text').textContent = '';
+
+  const area = document.getElementById('question-area');
+  area.innerHTML = '';
+  const wrap = el('div', 'bubble-game', `
+    <div class="bubble-head"><div class="bubble-title">🫧 משחק בועות!</div><div class="bubble-count">💥 <span class="bubble-popped">0</span></div></div>
+    <div class="bubble-help">מחליפים בין שתי בועות כדי שתמונה ומילה זהות ייגעו — והן מתפוצצות!</div>
+    <div class="bubble-timer"><div class="bubble-timer-bar"></div></div>
+    <div class="bubble-board"></div>`);
+  area.appendChild(wrap);
+  const board = wrap.querySelector('.bubble-board');
+  const bar = wrap.querySelector('.bubble-timer-bar');
+  const poppedEl = wrap.querySelector('.bubble-popped');
+  const cell = Math.max(56, Math.floor(Math.min((area.clientWidth - 32) / COLS, (window.innerHeight - 250) / ROWS, 96)));
+  board.style.width = COLS * cell + 'px';
+  board.style.height = ROWS * cell + 'px';
+
+  const grid = Array.from({ length: ROWS }, () => Array(COLS).fill(null));
+  let popped = 0, locked = false, timeUp = false, over = false, selected = null, dragFrom = null;
+
+  const place = (b, r, c) => { b.r = r; b.c = c; b.el.style.transform = `translate(${c * cell}px, ${r * cell}px)`; };
+  const neighbours = (r, c) => [[r - 1, c], [r + 1, c], [r, c - 1], [r, c + 1]]
+    .filter(([y, x]) => y >= 0 && y < ROWS && x >= 0 && x < COLS && grid[y][x]).map(([y, x]) => grid[y][x]);
+  function makeBubble(r, c, fromRow) {
+    // A new bubble never matches its neighbours, so nothing pops by itself
+    const taken = neighbours(r, c).map(n => n.w);
+    const free = words.map((_, i) => i).filter(i => !taken.includes(i));
+    const pool = free.length ? free : words.map((_, i) => i);
+    const w = pool[Math.floor(Math.random() * pool.length)];
+    const word = words[w];
+    const isWord = Math.random() < 0.5;
+    const label = word.short || word.en;
+    let inner;
+    if (isWord) inner = `<span class="bubble-word" style="font-size:${Math.max(10, Math.min(cell * 0.3, cell * 1.35 / label.length))}px">${label}</span>`;
+    else if (word.color) inner = `<span class="swatch blob bubble-swatch" style="background:${colorById(word.color).hex}"></span>`;
+    else if (word.pic) inner = `<span class="pic bubble-pic">${PICS[word.pic]}</span>`;
+    else inner = `<span class="bubble-emoji" style="font-size:${cell * 0.5}px">${word.emoji}</span>`;
+    const b = { w, el: el('button', 'bubble ' + (isWord ? 'form-word' : 'form-pic'), `<span class="bubble-in">${inner}</span>`) };
+    b.el.style.width = b.el.style.height = cell + 'px';
+    b.el._bubble = b;
+    place(b, fromRow, c);
+    board.appendChild(b.el);
+    grid[r][c] = b;
+    if (fromRow !== r) { void b.el.offsetWidth; place(b, r, c); }
+    return b;
+  }
+  for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) makeBubble(r, c, r);
+
+  // Touching bubbles of the same word (2 or more)
+  function findGroups() {
+    const seen = new Set(), groups = [];
+    for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
+      const start = grid[r][c];
+      if (!start || seen.has(start)) continue;
+      const group = [], stack = [start];
+      seen.add(start);
+      while (stack.length) {
+        const b = stack.pop();
+        group.push(b);
+        neighbours(b.r, b.c).forEach(n => { if (n.w === b.w && !seen.has(n)) { seen.add(n); stack.push(n); } });
+      }
+      if (group.length >= 2) groups.push(group);
+    }
+    return groups;
+  }
+
+  function swapCells(a, b) {
+    const ar = a.r, ac = a.c, br = b.r, bc = b.c;
+    grid[ar][ac] = b; grid[br][bc] = a;
+    place(a, br, bc); place(b, ar, ac);
+  }
+
+  async function trySwap(a, b) {
+    if (locked || over || a === b) return;
+    locked = true;
+    sfx.tap();
+    swapCells(a, b);
+    await sleep(230);
+    let groups = findGroups();
+    if (!groups.length) {
+      [a, b].forEach(x => x.el.classList.add('nope'));
+      await sleep(300);
+      [a, b].forEach(x => x.el.classList.remove('nope'));
+      swapCells(a, b);
+      await sleep(230);
+    }
+    let chain = 0;
+    while (groups.length && alive()) {
+      chain++;
+      const cells = groups.flat();
+      popped += cells.length;
+      score += cells.length * (chain > 1 ? 3 : 2);
+      poppedEl.textContent = popped;
+      updateHud();
+      sfx.pop();
+      if (chain === 1) speakEnglish(sayOf(words[groups[0][0].w]));
+      cells.forEach(x => { x.el.classList.add('pop'); grid[x.r][x.c] = null; });
+      await sleep(260);
+      cells.forEach(x => x.el.remove());
+      // Bubbles fall down, then new ones drop in from the top
+      for (let c = 0; c < COLS; c++) {
+        let write = ROWS - 1;
+        for (let r = ROWS - 1; r >= 0; r--) {
+          const x = grid[r][c];
+          if (!x) continue;
+          if (r !== write) { grid[r][c] = null; grid[write][c] = x; place(x, write, c); }
+          write--;
+        }
+      }
+      for (let c = 0; c < COLS; c++) {
+        let holes = 0;
+        for (let r = ROWS - 1; r >= 0; r--) if (!grid[r][c]) { holes++; makeBubble(r, c, -holes); }
+      }
+      await sleep(320);
+      groups = findGroups();
+    }
+    locked = false;
+    if (timeUp) finish();
+  }
+
+  function select(b) {
+    if (selected) selected.el.classList.remove('selected');
+    selected = b;
+    if (b) b.el.classList.add('selected');
+  }
+  const bubbleAt = ev => {
+    const t = document.elementFromPoint(ev.clientX, ev.clientY);
+    const e = t && t.closest ? t.closest('.bubble') : null;
+    return e && board.contains(e) ? e._bubble : null;
+  };
+  board.addEventListener('pointerdown', ev => {
+    if (locked || over) return;
+    ev.preventDefault();
+    dragFrom = bubbleAt(ev);
+  });
+  board.addEventListener('pointerup', ev => {
+    if (locked || over || !dragFrom) return;
+    const from = dragFrom, to = bubbleAt(ev);
+    dragFrom = null;
+    if (to && to !== from) { select(null); trySwap(from, to); }          // dragged onto another bubble
+    else if (selected && selected !== from) { const s = selected; select(null); trySwap(s, from); }
+    else if (selected === from) select(null);
+    else { select(from); sfx.tap(); }
+  });
+
+  const startTime = performance.now();
+  const timer = setInterval(() => {
+    if (!alive()) { clearInterval(timer); return; }
+    const left = Math.max(0, 1 - (performance.now() - startTime) / (BUBBLE_SECONDS * 1000));
+    bar.style.width = left * 100 + '%';
+    bar.classList.toggle('low', left < 0.25);
+    if (left <= 0) { clearInterval(timer); timeUp = true; if (!locked) finish(); }
+  }, 100);
+
+  function finish() {
+    if (over || !alive()) return;
+    over = true;
+    select(null);
+    const done = el('div', 'bubble-over', `
+      <div class="bubble-over-emoji">${popped ? '💥' : '🫧'}</div>
+      <div class="bubble-over-title">${popped ? `פוצצתם ${popped} בועות!` : 'נגמר הזמן!'}</div>
+      <div class="bubble-over-sub">ממשיכים לתרגילים הבאים…</div>`);
+    wrap.appendChild(done);
+    if (popped) sfx.win();
+    setTimeout(() => {
+      if (!alive()) return;
+      bubbleActive = false;
+      onDone();
+    }, 1900);
+  }
 }
 
 function updateHud() {
@@ -1454,7 +1730,7 @@ function showResults() {
   else if (pct < 0.7) { emoji = '😊'; title = 'לא רע!'; subtitle = 'כמעט שם, עוד פעם!'; }
   else if (pct < 0.9) { emoji = '🌟'; title = 'יופי!'; subtitle = 'עבודה מצוינת!'; }
   if (isTestRun) {
-    subtitle = pct >= 0.9 ? 'מוכנים למבחן ב-6.11! 📝' : pct >= 0.7 ? 'עוד תרגול אחד ואתם מוכנים למבחן!' : 'חזרו על המילים למטה ונסו שוב!';
+    subtitle = pct >= 0.9 ? 'מוכנים למבחן! 📝' : pct >= 0.7 ? 'עוד תרגול אחד ואתם מוכנים למבחן!' : 'חזרו על המילים למטה ונסו שוב!';
   }
 
   // Words to review (missed at least once)
@@ -1495,6 +1771,7 @@ function goHome() {
   clearTimeout(advanceTimer);
   if ('speechSynthesis' in window) window.speechSynthesis.cancel();
   isTestRun = false;
+  bubbleRun++; bubbleActive = false;
   buildWelcome();
   showScreen('welcome-screen');
 }
@@ -1558,7 +1835,7 @@ renderSoundBtn();
 
 // Keyboard: 1-6 to answer, Enter/Space to continue
 document.addEventListener('keydown', e => {
-  if (!document.getElementById('game-screen').classList.contains('active')) return;
+  if (bubbleActive || !document.getElementById('game-screen').classList.contains('active')) return;
   const n = parseInt(e.key);
   if (!isAnswered && n >= 1) {
     const btns = document.querySelectorAll('#question-area .option-btn');

@@ -112,7 +112,7 @@ export const games: Game[] = [
     titleHe: "לומדים אנגלית 3",
     emoji: "📄",
     description:
-      "Learn English 3.0 — get ready for the test! Practice the teacher's 72 vocabulary words: 4 exercises, then a 20-second bubble-swap game with the same words. New missing-letter exercise (B_d), plus the full units 1+2 word list with 5 games and a mixed mode.",
+      "Learn English 3.0 — new Unit 3 letter and sound games from the book (odd one out, first letter, last sound, big and small letters, word pairs, listen and choose) with 25-second bubble games in the middle. Plus test practice with the teacher's 72 words, a bubble-swap game, and the units 1+2 word list.",
     path: "/games/english-learning-v3/index.html",
   },
 ];

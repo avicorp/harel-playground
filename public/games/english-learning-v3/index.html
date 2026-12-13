@@ -528,6 +528,16 @@
 
     /* ===== RESPONSIVE ===== */
 
+    /* ===== Unit 3 letter & sound games ===== */
+    .u3-banner { margin-top: 16px; }
+    .u3-btn { background: linear-gradient(135deg, #FF9F43, #FF7043) !important; box-shadow: 0 6px 0 #C6502B !important; }
+    .u3-pair { display: flex; gap: 18px; justify-content: center; align-items: center; }
+    .u3-pair .prompt-emoji, .u3-pair .prompt-pic { font-size: 3.6em; }
+    .u3-big-letter { direction: ltr; font-weight: 800; font-size: 5em; line-height: 1.1; color: var(--primary); }
+    .options-grid.three { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .options-grid.three .option-btn { padding-left: 6px; padding-right: 6px; }
+    .feedback .en { direction: ltr; unicode-bidi: isolate; }
+
     /* ===== Bubble swap mini-game (after every 4 test exercises) ===== */
     .bubble-game { width: 100%; display: flex; flex-direction: column; align-items: center; position: relative; }
     .bubble-head { display: flex; align-items: center; justify-content: space-between; width: 100%; max-width: 420px; gap: 10px; }
@@ -598,7 +608,7 @@
   <div class="hero">
     <div class="hero-mascots"><span>🦉</span><span>📄</span><span>📚</span></div>
     <div class="hero-title">לומדים אנגלית 3!</div>
-    <div class="hero-sub">Learn English 3.0 — Test words + bubble game + Units 1+2!</div>
+    <div class="hero-sub">Learn English 3.0 — Unit 3 letter games + Test words + bubble game!</div>
   </div>
 
   <section class="test-banner" id="test-banner">
@@ -622,6 +632,28 @@
       <summary>📖 הצגת המילים למבחן (לחצו על מילה כדי לשמוע)</summary>
       <div id="word-rows-list"></div>
     </details>
+  </section>
+
+  <section class="test-banner u3-banner" id="u3-banner">
+    <div class="test-head">
+      <div class="test-icon">🦁</div>
+      <div>
+        <div class="test-title">יחידה 3 — אותיות וצלילים!</div>
+        <div class="test-sub">משחקים כמו בחוברת, עמודים 70 עד 74 · האותיות <bdi>Ll</bdi> ו-<bdi>Mm</bdi> · חיות בגן החיות</div>
+      </div>
+    </div>
+    <div class="test-facts">
+      <div class="fact">🕵️ מי לא שייך?</div>
+      <div class="fact">🔤 אות ראשונה</div>
+      <div class="fact">🏁 צליל אחרון</div>
+      <div class="fact">🔠 גדולה ← קטנה</div>
+      <div class="fact">👯 זוג מילים</div>
+      <div class="fact">👂 שומעים ובוחרים</div>
+      <div class="fact">🫧 <b>25</b> שניות בועות באמצע</div>
+    </div>
+    <div class="test-actions">
+      <button class="test-btn u3-btn" id="u3-btn">🦁 משחקי יחידה 3 + בועות</button>
+    </div>
   </section>
 
   <section class="step" id="step-topic">
@@ -724,6 +756,8 @@ const PICS = {
   glue: SVG(`<rect x="44" y="34" width="32" height="58" rx="8" fill="#FFFFFF" stroke="#8E8AB0" stroke-width="3"/><rect x="44" y="52" width="32" height="22" fill="#FF7043"/><text x="60" y="68" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" font-size="10" fill="#fff">GLUE</text><path d="M52 34 L56 16 L64 16 L68 34 Z" fill="#FFB800" stroke="#C68A00" stroke-width="2" stroke-linejoin="round"/><rect x="57" y="8" width="6" height="9" rx="2" fill="#FFB800"/>`),
   poster: SVG(`<line x1="60" y1="2" x2="60" y2="10" stroke="#8E8AB0" stroke-width="3"/><circle cx="60" cy="10" r="4" fill="#E53935"/><rect x="24" y="12" width="72" height="84" rx="4" fill="#FFF4C2" stroke="#C9A227" stroke-width="3"/><circle cx="60" cy="40" r="14" fill="#FFB800"/><rect x="34" y="62" width="52" height="7" rx="3" fill="#6C5CE7"/><rect x="40" y="75" width="40" height="6" rx="3" fill="#A29BFE"/>`),
   big: SVG(`${GROUND}<text x="8" y="86" font-size="74">🦆</text><text x="90" y="88" font-size="20">🦆</text>`),
+  zoo: SVG(`${GROUND}<rect x="14" y="34" width="10" height="58" fill="#8D6E63"/><rect x="96" y="34" width="10" height="58" fill="#8D6E63"/><rect x="8" y="12" width="104" height="30" rx="8" fill="#43A047" stroke="#2E7D32" stroke-width="3"/><text x="60" y="35" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" font-size="22" fill="#fff">ZOO</text><text x="32" y="90" font-size="30">🦒</text><text x="62" y="90" font-size="26">🐘</text>`),
+  mat: SVG(`${GROUND}<polygon points="22,52 108,52 96,86 10,86" fill="#E57373" stroke="#B71C1C" stroke-width="3" stroke-linejoin="round"/><path d="M30 60 H100 M26 69 H97 M22 78 H94 M44 52 L33 86 M66 52 L56 86 M88 52 L78 86" stroke="#FFCDD2" stroke-width="3"/>`),
   fall: SVG(`${GROUND}<rect x="6" y="40" width="8" height="52" rx="2" fill="#6D4C41"/><rect x="10" y="62" width="64" height="16" rx="4" fill="#5C6BC0"/><rect x="16" y="52" width="20" height="11" rx="5" fill="#fff" stroke="#C9C4DD" stroke-width="2"/><rect x="66" y="78" width="6" height="14" fill="#6D4C41"/><rect x="12" y="78" width="6" height="14" fill="#6D4C41"/><text x="88" y="70" font-size="34" transform="rotate(140 88 58)">🐒</text><path d="M70 22 Q92 18 100 40" fill="none" stroke="#B9B4D6" stroke-width="3" stroke-dasharray="4 4"/>`),
 };
 
@@ -932,8 +966,71 @@ const TEST_TOPIC = {
   words: TEST_WORDS, unit: true, test: true,
 };
 
+// ---------- UNIT 3 (book pages 70-74): letters Ll, Mm, sounds, zoo animals ----------
+// `snd` is the first SOUND when it differs from the first letter (kangaroo sounds like cat).
+const U3_WORDS = [
+  { emoji: "🐜", en: "Ant", he: "נמלה" },
+  { emoji: "🐊", en: "Alligator", he: "תנין" },
+  { emoji: "🍎", en: "Apple", he: "תפוח" },
+  { emoji: "🦁", en: "Lion", he: "אריה" },
+  { emoji: "👂", en: "Listen", he: "להקשיב" },
+  { emoji: "🍋", en: "Lemon", he: "לימון" },
+  { emoji: "🦵", en: "Leg", he: "רגל" },
+  { emoji: "📋", en: "List", he: "רשימה" },
+  { emoji: "🐘", en: "Elephant", he: "פיל" },
+  { emoji: "🥚", en: "Egg", he: "ביצה" },
+  { emoji: "🦓", en: "Zebra", he: "זברה" },
+  { pic: "zoo", en: "Zoo", he: "גן חיות" },
+  { emoji: "🦘", en: "Kangaroo", he: "קנגורו", snd: "c" },
+  { emoji: "🦍", en: "Gorilla", he: "גורילה" },
+  { emoji: "🐱", en: "Cat", he: "חתול" },
+  { emoji: "🤡", en: "Clown", he: "ליצן" },
+  { emoji: "🖍️", en: "Crayon", he: "צבע פסטל" },
+  { emoji: "🐒", en: "Monkey", he: "קוף" },
+  { emoji: "🥛", en: "Milk", he: "חלב" },
+  { pic: "mat", en: "Mat", he: "שטיח" },
+  { emoji: "👨", en: "Man", he: "איש" },
+  { emoji: "😡", en: "Mad", he: "כועס" },
+  { emoji: "👩", en: "Mother", he: "אמא" },
+  { emoji: "🐍", en: "Snake", he: "נחש" },
+  { emoji: "✂️", en: "Scissors", he: "מספריים" },
+  { emoji: "🏫", en: "School", he: "בית ספר" },
+  { emoji: "🗣️", en: "Talk", he: "לדבר" },
+  { emoji: "🧑‍🏫", en: "Teacher", he: "מורה" },
+  { emoji: "📝", en: "Test", he: "מבחן" },
+  { emoji: "🍌", en: "Banana", he: "בננה" },
+  { emoji: "🚌", en: "Bus", he: "אוטובוס" },
+  { emoji: "🐶", en: "Dog", he: "כלב" },
+  { emoji: "🦆", en: "Duck", he: "ברווז" },
+  { emoji: "🚜", en: "Farm", he: "חווה" },
+  { emoji: "🐔", en: "Hen", he: "תרנגולת" },
+];
+const U3_TOPIC = {
+  id: "u3", nameHe: "יחידה 3 — חיות ואותיות", nameEn: "Unit 3", icon: "🦁",
+  words: U3_WORDS, unit: true, isNew: true,
+};
+// The 6 games of the unit-3 run, modelled on the book exercises
+const U3_MODES = [
+  { id: "u3-odd",    icon: "🕵️", nameHe: "מי לא שייך?" },
+  { id: "u3-first",  icon: "🔤", nameHe: "אות ראשונה" },
+  { id: "u3-last",   icon: "🏁", nameHe: "צליל אחרון" },
+  { id: "u3-match",  icon: "🔠", nameHe: "גדולה ← קטנה" },
+  { id: "u3-pair",   icon: "👯", nameHe: "זוג מילים" },
+  { id: "u3-listen", icon: "👂", nameHe: "שומעים ובוחרים" },
+];
+const U3_QUESTIONS = 16;
+const U3_BUBBLE_SECONDS = 25;
+const U3_LETTERS = ['l', 'm', 'c', 's', 'a', 'e', 't', 'b'];      // the book's letter store + Mm
+const U3_LAST = {                                                   // words with a clear last sound
+  Gorilla: 'a', Zebra: 'a', Banana: 'a', School: 'l', Elephant: 't', Cat: 't', Ant: 't', List: 't', Mat: 't', Test: 't',
+  Bus: 's', Lion: 'n', Clown: 'n', Man: 'n', Hen: 'n', Lemon: 'n', Milk: 'k', Talk: 'k', Dog: 'g', Leg: 'g', Mad: 'd', Farm: 'm',
+};
+const sndOf = w => w.snd || w.en[0].toLowerCase();
+const pairOf = l => l.toUpperCase() + l;
+
 const TOPICS = [
   TEST_TOPIC,
+  U3_TOPIC,
   ...UNIT_TOPICS,
   {
     id: "colors", nameHe: "צבעים", nameEn: "Colors", icon: "🎨",
@@ -1050,7 +1147,7 @@ const MODES = [
 ];
 // Mixed mode: every question is a random one of the 4 games (like the real test)
 const MIX_MODE = { id: "mix", icon: "🎲", nameHe: "מעורב — כמו במבחן", descHe: "כל שאלה היא משחק אחר: שומעים, תמונה, מילה, עברית או אות חסרה" };
-const modeById = id => MODES.find(m => m.id === id) || MIX_MODE;
+const modeById = id => MODES.find(m => m.id === id) || U3_MODES.find(m => m.id === id) || MIX_MODE;
 
 const WORDS_PER_ROUND = 10;
 const ROUND_OPTIONS = [1, 3, 5];
@@ -1088,6 +1185,7 @@ let currentQuestion = null;
 let advanceTimer = null;
 let soundOn = true;
 let isTestRun = false;
+let isU3Run = false;
 let missedWords = [];
 let recentWords = [];
 let lastBubbleAt = 0;
@@ -1294,6 +1392,11 @@ function refreshSelections() {
 // A queue item is { word, modeId }. In mixed mode each word gets a random game type.
 function buildPool() {
   if (isTestRun) return pickTestQuestions();
+  if (isU3Run) {
+    const items = [];
+    while (items.length < U3_QUESTIONS) shuffleArray([...U3_MODES]).forEach(m => items.push({ word: null, modeId: m.id }));
+    return items.slice(0, U3_QUESTIONS);
+  }
   const topic = TOPICS.find(t => t.id === selectedTopic);
   return sample(topic.words, WORDS_PER_ROUND).map(word => ({
     word,
@@ -1301,7 +1404,81 @@ function buildPool() {
   }));
 }
 
+// Unit 3 letter & sound questions (like the book's Say and circle / Say and write / Circle / Match / Write)
+function makeU3Question(modeId) {
+  const prompt = el('div', 'prompt-card');
+  const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+  const enTag = t => `<span class="en">${t}</span>`;
+  const letterOpts = (right, pool, fmt) => shuffleArray([right, ...sample(pool.filter(l => l !== right), 3)])
+    .map(l => ({ key: l, html: `<span class="option-text letter">${fmt(l)}</span>` }));
+  const byLetter = l => U3_WORDS.filter(w => w.en[0].toLowerCase() === l);
+  let word, key, options, autoSpeak = () => {}, explain, three = false, say;
+
+  if (modeId === 'u3-odd') {
+    // Two pictures start with the same sound, one does not
+    const sounds = [...new Set(U3_WORDS.map(sndOf))].filter(x => U3_WORDS.filter(w => sndOf(w) === x).length >= 2);
+    const snd = pick(sounds);
+    const same = sample(U3_WORDS.filter(w => sndOf(w) === snd), 2);
+    word = pick(U3_WORDS.filter(w => sndOf(w) !== snd));
+    key = word.en; three = true;
+    prompt.innerHTML = `<div class="prompt-emoji">🕵️</div><div class="prompt-question">איזו תמונה <u>לא</u> מתחילה באותו צליל?<br>לחצו על 🔊 כדי לשמוע</div>`;
+    options = shuffleArray([word, ...same]).map(o => ({ key: o.en, cls: 'pic-only', speakEn: sayOf(o), html: visualHtml(o, 'option') }));
+    explain = `${enTag(same[0].en)} ו-${enTag(same[1].en)} מתחילות באותו צליל. ${enTag(word.en)} לא!`;
+    say = `${same[0].en}, ${same[1].en}. ${word.en}`;
+  } else if (modeId === 'u3-first' || modeId === 'u3-listen') {
+    const letter = pick(U3_LETTERS);
+    word = pick(byLetter(letter));
+    key = letter;
+    if (modeId === 'u3-first') {
+      prompt.innerHTML = `${visualHtml(word, 'prompt')}<div class="prompt-question">באיזו אות מתחילה המילה?</div>`;
+      prompt.appendChild(speakerButton(sayOf(word), 'en', 'speaker-btn', 'Listen'));
+      options = letterOpts(letter, U3_LETTERS, pairOf);
+    } else {
+      prompt.appendChild(el('div', 'prompt-question', 'הקשיבו! באיזו אות מתחילה המילה?'));
+      const row = el('div');
+      row.appendChild(speakerButton(sayOf(word), 'en', 'speaker-btn big', 'Listen'));
+      prompt.appendChild(row);
+      options = letterOpts(letter, U3_LETTERS, l => l);
+    }
+    autoSpeak = () => speakEnglish(sayOf(word));
+    explain = `${enTag(word.en)} (${word.he}) מתחילה באות ${enTag(pairOf(letter))}`;
+  } else if (modeId === 'u3-last') {
+    word = pick(U3_WORDS.filter(w => U3_LAST[w.en]));
+    key = U3_LAST[word.en];
+    prompt.innerHTML = `${visualHtml(word, 'prompt')}<div class="prompt-question">איזה צליל שומעים <u>בסוף</u> המילה?</div>`;
+    prompt.appendChild(speakerButton(sayOf(word), 'en', 'speaker-btn', 'Listen'));
+    autoSpeak = () => speakEnglish(sayOf(word));
+    options = letterOpts(key, [...new Set(Object.values(U3_LAST))].filter(l => l !== word.en[0].toLowerCase()), l => l);
+    explain = `${enTag(word.en)} (${word.he}) מסתיימת בצליל ${enTag(key)}`;
+  } else if (modeId === 'u3-match') {
+    const letter = pick(U3_LETTERS);
+    word = pick(byLetter(letter));
+    key = letter;
+    const toSmall = Math.random() < 0.6;
+    prompt.innerHTML = `<div class="u3-big-letter">${toSmall ? letter.toUpperCase() : letter}</div>
+      <div class="prompt-question">${toSmall ? 'מהי האות הקטנה שמתאימה?' : 'מהי האות הגדולה שמתאימה?'}</div>`;
+    options = letterOpts(letter, [...U3_LETTERS, 'i', 'd'], l => toSmall ? l : l.toUpperCase());
+    explain = `${enTag(letter.toUpperCase())} גדולה = ${enTag(letter)} קטנה — כמו ב-${enTag(word.en)}`;
+    say = `${letter.toUpperCase()}. ${word.en}`;
+  } else { // u3-pair: two pictures that start with the same letter
+    const letter = pick(U3_LETTERS.filter(l => byLetter(l).length >= 2));
+    const pair = sample(byLetter(letter), 2);
+    word = pair[0];
+    key = letter;
+    prompt.innerHTML = `<div class="u3-pair">${visualHtml(pair[0], 'prompt')}${visualHtml(pair[1], 'prompt')}</div>
+      <div class="prompt-question">באיזו אות מתחילות שתי המילים?</div>`;
+    prompt.appendChild(speakerButton(`${pair[0].en}. ${pair[1].en}`, 'en', 'speaker-btn', 'Listen'));
+    autoSpeak = () => speakEnglish(`${pair[0].en}. ${pair[1].en}`);
+    options = letterOpts(letter, U3_LETTERS, pairOf);
+    explain = `${enTag(pair[0].en)} ו-${enTag(pair[1].en)} מתחילות באות ${enTag(pairOf(letter))}`;
+    say = `${pair[0].en}. ${pair[1].en}`;
+  }
+  return { key, prompt, autoSpeak, word, modeId, options, explain, three,
+           answerEn: word.en, answerSay: say || sayOf(word), answerHe: word.he };
+}
+
 function makeQuestion(item) {
+  if (item.modeId.startsWith('u3-')) return makeU3Question(item.modeId);
   const word = item.word;
   const modeId = item.modeId;
   const topic = TOPICS.find(t => t.id === selectedTopic);
@@ -1377,7 +1554,9 @@ function startGame() {
   missedWords = []; recentWords = []; lastBubbleAt = 0; bubbleActive = false; bubbleRun++;
   const topic = TOPICS.find(t => t.id === selectedTopic);
   const mode = modeById(selectedMode);
-  document.getElementById('game-header-title').textContent = isTestRun
+  document.getElementById('game-header-title').textContent = isU3Run
+    ? `🦁 יחידה 3 · אותיות וצלילים`
+    : isTestRun
     ? `📝 תרגול מבחן · ${EXERCISES_PER_GAME} תרגילים ואז 🫧`
     : `${topic.icon} ${topic.nameHe} · ${mode.nameHe}`;
   updateHud();
@@ -1388,8 +1567,20 @@ function startGame() {
 // Test practice: 20 mixed questions, with a bubble game after every 4
 function startTest() {
   sfx.tap();
+  isU3Run = false;
   isTestRun = true;
   selectedTopic = TEST_TOPIC.id;
+  selectedMode = MIX_MODE.id;
+  selectedRounds = 1;
+  startGame();
+}
+
+// Unit 3: 16 letter & sound questions with 25-second bubble games in the middle
+function startU3() {
+  sfx.tap();
+  isTestRun = false;
+  isU3Run = true;
+  selectedTopic = U3_TOPIC.id;
   selectedMode = MIX_MODE.id;
   selectedRounds = 1;
   startGame();
@@ -1435,7 +1626,7 @@ function showQuestion() {
   area.innerHTML = '';
   area.appendChild(q.prompt);
 
-  const grid = el('div', 'options-grid');
+  const grid = el('div', 'options-grid' + (q.three ? ' three' : ''));
   q.options.forEach((opt, i) => {
     const btn = el('button', 'chunky option-btn' + (opt.cls ? ' ' + opt.cls : ''), opt.html);
     btn.dataset.key = opt.key;
@@ -1472,10 +1663,10 @@ function handleAnswer(btn, chosenKey, grid) {
     grid.querySelectorAll('.option-btn').forEach(b => { if (b !== btn) b.classList.add('dim'); });
     const praise = ['מעולה!', 'נכון!', 'כל הכבוד!', 'וואו!', 'אלוף!'][Math.floor(Math.random() * 5)];
     const streakNote = streak >= 3 ? ` · 🔥 ${streak} ברצף` : '';
-    area.appendChild(el('div', 'feedback correct', `🎉 ${praise}${streakNote}`));
+    area.appendChild(el('div', 'feedback correct', `🎉 ${praise}${streakNote}${q.explain ? '<br>' + q.explain : ''}`));
     sfx.correct();
     setTimeout(() => speakEnglish(q.answerSay || q.answerEn), 200);
-    advanceTimer = setTimeout(nextQuestion, 1700);
+    advanceTimer = setTimeout(nextQuestion, q.explain ? 2600 : 1700);
   } else {
     btn.classList.add('wrong');
     streak = 0;
@@ -1484,8 +1675,8 @@ function handleAnswer(btn, chosenKey, grid) {
       if (b.dataset.key === q.key) b.classList.add('correct');
       else if (b !== btn) b.classList.add('dim');
     });
-    area.appendChild(el('div', 'feedback wrong',
-      `😕 לא נורא! התשובה: <span class="en">${q.answerEn}</span> = ${q.answerHe}`));
+    area.appendChild(el('div', 'feedback wrong', q.explain ? `😕 לא נורא! ${q.explain}`
+      : `😕 לא נורא! התשובה: <span class="en">${q.answerEn}</span> = ${q.answerHe}`));
     sfx.wrong();
     setTimeout(() => speakEnglish(q.answerSay || q.answerEn), 300);
     // Ask again later in the round
@@ -1493,7 +1684,7 @@ function handleAnswer(btn, chosenKey, grid) {
     const next = el('button', 'next-btn', 'הבא ←');
     next.addEventListener('click', nextQuestion);
     area.appendChild(next);
-    advanceTimer = setTimeout(nextQuestion, 3200);
+    advanceTimer = setTimeout(nextQuestion, q.explain ? 5000 : 3200);
   }
   updateHud();
 }
@@ -1502,13 +1693,15 @@ function nextQuestion() {
   clearTimeout(advanceTimer);
   if (bubbleActive || !document.getElementById('game-screen').classList.contains('active')) return;
   // Test practice: after every 4 exercises, 20 seconds of the bubble game
-  if (isTestRun && totalAnswered > 0 && totalAnswered % EXERCISES_PER_GAME === 0 && lastBubbleAt !== totalAnswered) {
+  // Unit 3: the same, 25 seconds, only in the middle of the run (not after the last exercise)
+  const bubbleDue = isTestRun || (isU3Run && questionIndex + 1 < questionQueue.length);
+  if (bubbleDue && totalAnswered > 0 && totalAnswered % EXERCISES_PER_GAME === 0 && lastBubbleAt !== totalAnswered) {
     lastBubbleAt = totalAnswered;
     const words = [];
-    [...recentWords.slice(-EXERCISES_PER_GAME), ...shuffleArray([...TEST_WORDS])].forEach(w => {
+    [...recentWords.slice(-EXERCISES_PER_GAME), ...shuffleArray([...(isU3Run ? U3_WORDS : TEST_WORDS)])].forEach(w => {
       if (words.length < 4 && !words.some(x => x.en === w.en)) words.push(w);
     });
-    startBubbleGame(words, () => { questionIndex++; showQuestion(); });
+    startBubbleGame(words, () => { questionIndex++; showQuestion(); }, isU3Run ? U3_BUBBLE_SECONDS : BUBBLE_SECONDS);
     return;
   }
   questionIndex++;
@@ -1520,13 +1713,13 @@ function nextQuestion() {
 //  (picture or written word). 2 or more touching bubbles pop.
 // ============================================================
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-function startBubbleGame(words, onDone) {
+function startBubbleGame(words, onDone, seconds = BUBBLE_SECONDS) {
   const run = ++bubbleRun;
   bubbleActive = true;
   const alive = () => run === bubbleRun;
   const COLS = 4, ROWS = 5;
   if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-  document.getElementById('progress-text').textContent = `🫧 משחק בועות — ${BUBBLE_SECONDS} שניות!`;
+  document.getElementById('progress-text').textContent = `🫧 משחק בועות — ${seconds} שניות!`;
   document.getElementById('round-text').textContent = '';
 
   const area = document.getElementById('question-area');
@@ -1675,7 +1868,7 @@ function startBubbleGame(words, onDone) {
   const startTime = performance.now();
   const timer = setInterval(() => {
     if (!alive()) { clearInterval(timer); return; }
-    const left = Math.max(0, 1 - (performance.now() - startTime) / (BUBBLE_SECONDS * 1000));
+    const left = Math.max(0, 1 - (performance.now() - startTime) / (seconds * 1000));
     bar.style.width = left * 100 + '%';
     bar.classList.toggle('low', left < 0.25);
     if (left <= 0) { clearInterval(timer); timeUp = true; if (!locked) finish(); }
@@ -1746,6 +1939,7 @@ function showResults() {
   } else if (totalAnswered > 0) {
     review.appendChild(el('div', 'review-box clean', '✨ אפס טעויות! כל המילים נכונות!'));
   }
+  if (isU3Run) subtitle = pct >= 0.9 ? 'אלופי האותיות והצלילים! 🦁' : pct >= 0.7 ? 'יופי! עוד סיבוב ותהיו אלופים!' : 'נסו שוב — מקשיבים טוב לצלילים!';
   document.getElementById('results-test-btn').style.display = isTestRun ? '' : 'none';
 
   document.getElementById('results-emoji').textContent = emoji;
@@ -1759,8 +1953,9 @@ function showResults() {
 
   // Best score per topic
   store.best = store.best || {};
-  const isRecord = score > 0 && score > (store.best[selectedTopic] || 0);
-  if (isRecord) { store.best[selectedTopic] = score; saveStore(store); }
+  const bestKey = isU3Run ? 'u3-run' : selectedTopic;
+  const isRecord = score > 0 && score > (store.best[bestKey] || 0);
+  if (isRecord) { store.best[bestKey] = score; saveStore(store); }
   document.getElementById('record-slot').innerHTML = isRecord ? `<div class="new-record">🏆 שיא חדש: ${score}!</div>` : '';
 
   showScreen('results-screen');
@@ -1770,7 +1965,7 @@ function showResults() {
 function goHome() {
   clearTimeout(advanceTimer);
   if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-  isTestRun = false;
+  isTestRun = false; isU3Run = false;
   bubbleRun++; bubbleActive = false;
   buildWelcome();
   showScreen('welcome-screen');
@@ -1815,7 +2010,8 @@ function launchConfetti() {
 // ============================================================
 //  EVENTS + INIT
 // ============================================================
-document.getElementById('start-btn').addEventListener('click', () => { isTestRun = false; startGame(); });
+document.getElementById('start-btn').addEventListener('click', () => { isTestRun = false; isU3Run = false; startGame(); });
+document.getElementById('u3-btn').addEventListener('click', startU3);
 document.getElementById('test-btn').addEventListener('click', startTest);
 document.getElementById('results-test-btn').addEventListener('click', startTest);
 document.getElementById('home-btn').addEventListener('click', goHome);

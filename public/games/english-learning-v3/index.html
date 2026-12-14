@@ -538,6 +538,34 @@
     .options-grid.three .option-btn { padding-left: 6px; padding-right: 6px; }
     .feedback .en { direction: ltr; unicode-bidi: isolate; }
 
+    /* ===== Zoo drag & drop: drag each word onto its animal ===== */
+    .zoo-btn { margin-top: 10px; background: linear-gradient(135deg, #2ECC71, #1F9D55) !important; box-shadow: 0 6px 0 #167A40 !important; }
+    .zoo-game { width: 100%; max-width: 520px; display: flex; flex-direction: column; align-items: center; touch-action: none; user-select: none; -webkit-user-select: none; }
+    .zoo-title { font-weight: 800; font-size: 1.15em; color: var(--primary); text-align: center; margin-bottom: 8px; }
+    .zoo-scene { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 12px; border-radius: 26px; direction: ltr;
+      background: linear-gradient(180deg, #BDE8FF 0%, #DFF6FF 38%, #B9E98F 39%, #8FD468 100%);
+      box-shadow: inset 0 0 0 4px #fff, 0 6px 0 #6FB34D; position: relative; }
+    .zoo-scene::before { content: '☀️'; position: absolute; top: 4px; right: 12px; font-size: 1.5em; }
+    .zoo-animal { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 4px 8px; border-radius: 20px;
+      background: rgba(255,255,255,0.35); border: 3px dashed transparent; transition: transform 0.15s, border-color 0.15s, background 0.15s; cursor: pointer; }
+    .zoo-animal.over { border-color: var(--primary); background: rgba(255,255,255,0.75); transform: scale(1.05); }
+    .zoo-animal.done { background: rgba(231,251,239,0.9); border: 3px solid var(--success); cursor: default; }
+    .zoo-animal.done .zoo-pic { animation: zooJump 0.5s; }
+    .zoo-animal.nope { animation: bubbleNope 0.3s; border-color: var(--error); }
+    @keyframes zooJump { 40% { transform: translateY(-16px) scale(1.15); } }
+    .zoo-pic { font-size: 3.6em; line-height: 1.1; pointer-events: none; }
+    .zoo-slot { min-width: 78%; min-height: 34px; border-radius: 14px; border: 3px dashed #7A9E5A; background: rgba(255,255,255,0.7);
+      display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.1em; color: var(--success-dark); pointer-events: none; }
+    .zoo-animal.done .zoo-slot { border: none; background: #fff; }
+    .zoo-bank { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 14px; direction: ltr; min-height: 54px; }
+    .zoo-word { font-family: var(--font); font-weight: 800; font-size: 1.2em; padding: 10px 18px; border: none; border-radius: 18px; cursor: grab;
+      background: #FFF4C2; color: #5A4300; box-shadow: 0 4px 0 #E0C766; touch-action: none; }
+    .zoo-word.selected { outline: 4px solid var(--primary); }
+    .zoo-word.dragging { opacity: 0.35; }
+    .zoo-word.used { visibility: hidden; }
+    .zoo-ghost { position: fixed; z-index: 50; pointer-events: none; transform: translate(-50%, -120%) rotate(-4deg) scale(1.12); box-shadow: 0 10px 20px rgba(0,0,0,0.25); }
+    .zoo-hint { color: var(--text-light); font-weight: 600; font-size: 0.9em; margin-top: 8px; text-align: center; }
+
     /* ===== Bubble swap mini-game (after every 4 test exercises) ===== */
     .bubble-game { width: 100%; display: flex; flex-direction: column; align-items: center; position: relative; }
     .bubble-head { display: flex; align-items: center; justify-content: space-between; width: 100%; max-width: 420px; gap: 10px; }
@@ -649,10 +677,12 @@
       <div class="fact">🔠 גדולה ← קטנה</div>
       <div class="fact">👯 זוג מילים</div>
       <div class="fact">👂 שומעים ובוחרים</div>
+      <div class="fact">🦓 חדש: גוררים מילים אל החיות</div>
       <div class="fact">🫧 <b>25</b> שניות בועות באמצע</div>
     </div>
     <div class="test-actions">
       <button class="test-btn u3-btn" id="u3-btn">🦁 משחקי יחידה 3 + בועות</button>
+      <button class="test-btn zoo-btn" id="zoo-btn">🦓 גוררים מילים אל החיות</button>
     </div>
   </section>
 
@@ -1017,7 +1047,10 @@ const U3_MODES = [
   { id: "u3-match",  icon: "🔠", nameHe: "גדולה ← קטנה" },
   { id: "u3-pair",   icon: "👯", nameHe: "זוג מילים" },
   { id: "u3-listen", icon: "👂", nameHe: "שומעים ובוחרים" },
+  { id: "u3-drag",   icon: "🦓", nameHe: "גוררים מילים אל החיות" },
 ];
+const U3_ANIMALS = ["Ant", "Alligator", "Lion", "Elephant", "Zebra", "Kangaroo", "Gorilla", "Cat", "Monkey", "Snake", "Dog", "Duck", "Hen"];
+const ZOO_BOARDS = 6;          // the drag-only run
 const U3_QUESTIONS = 16;
 const U3_BUBBLE_SECONDS = 25;
 const U3_LETTERS = ['l', 'm', 'c', 's', 'a', 'e', 't', 'b'];      // the book's letter store + Mm
@@ -1186,6 +1219,7 @@ let advanceTimer = null;
 let soundOn = true;
 let isTestRun = false;
 let isU3Run = false;
+let u3Only = null;   // a unit-3 run of one game type only (the zoo drag game)
 let missedWords = [];
 let recentWords = [];
 let lastBubbleAt = 0;
@@ -1392,6 +1426,7 @@ function refreshSelections() {
 // A queue item is { word, modeId }. In mixed mode each word gets a random game type.
 function buildPool() {
   if (isTestRun) return pickTestQuestions();
+  if (isU3Run && u3Only) return Array.from({ length: ZOO_BOARDS }, () => ({ word: null, modeId: u3Only }));
   if (isU3Run) {
     const items = [];
     while (items.length < U3_QUESTIONS) shuffleArray([...U3_MODES]).forEach(m => items.push({ word: null, modeId: m.id }));
@@ -1477,7 +1512,104 @@ function makeU3Question(modeId) {
            answerEn: word.en, answerSay: say || sayOf(word), answerHe: word.he };
 }
 
+// Zoo drag & drop: 4 animals in the zoo, 5 words — drag (or tap) each word onto its animal
+function makeZooQuestion() {
+  const animals = sample(U3_WORDS.filter(w => U3_ANIMALS.includes(w.en)), 4);
+  const extra = sample(U3_WORDS.filter(w => U3_ANIMALS.includes(w.en) && !animals.includes(w)), 1);
+  const q = { modeId: 'u3-drag', word: animals[0], key: null, options: [], prompt: null, autoSpeak: null, words: animals };
+  q.custom = (area, done) => {
+    const wrap = el('div', 'zoo-game');
+    wrap.appendChild(el('div', 'zoo-title', '🦓 גררו כל מילה אל החיה שלה!'));
+    const scene = el('div', 'zoo-scene');
+    const bank = el('div', 'zoo-bank');
+    wrap.appendChild(scene); wrap.appendChild(bank);
+    wrap.appendChild(el('div', 'zoo-hint', 'אפשר לגרור, או ללחוץ על מילה ואז על חיה · לחיצה על חיה משמיעה רמז'));
+    area.appendChild(wrap);
+    let left = animals.length, mistakes = 0, selected = null, drag = null;
+    const missed = [];
+
+    animals.forEach(a => {
+      const tile = el('div', 'zoo-animal', `<span class="zoo-pic">${a.emoji}</span><span class="zoo-slot"></span>`);
+      tile._animal = a;
+      tile.addEventListener('click', () => {
+        if (tile.classList.contains('done')) { speakEnglish(sayOf(a)); return; }
+        if (selected) { const c = selected; select(null); drop(c, tile); }
+        else speak(a.he, 'he');        // hint: the Hebrew name
+      });
+      scene.appendChild(tile);
+    });
+    const select = chip => {
+      if (selected) selected.classList.remove('selected');
+      selected = chip;
+      if (chip) chip.classList.add('selected');
+    };
+    function drop(chip, tile) {
+      if (!tile || tile.classList.contains('done')) return;
+      if (chip._word.en === tile._animal.en) {
+        tile.classList.add('done');
+        tile.querySelector('.zoo-slot').textContent = chip._word.en;
+        chip.classList.add('used');
+        sfx.correct();
+        speakEnglish(sayOf(chip._word));
+        score += 5; updateHud();
+        if (--left === 0) setTimeout(() => done(mistakes, missed), 900);
+      } else {
+        mistakes++;
+        if (!missed.includes(tile._animal)) missed.push(tile._animal);
+        tile.classList.add('nope');
+        setTimeout(() => tile.classList.remove('nope'), 350);
+        sfx.wrong();
+      }
+    }
+    const tileAt = ev => {
+      const t = document.elementFromPoint(ev.clientX, ev.clientY);
+      const e = t && t.closest ? t.closest('.zoo-animal') : null;
+      return e && scene.contains(e) ? e : null;
+    };
+    shuffleArray([...animals, ...extra]).forEach(w => {
+      const chip = el('button', 'zoo-word', w.en);
+      chip._word = w;
+      chip.addEventListener('pointerdown', ev => {
+        ev.preventDefault();
+        try { chip.setPointerCapture(ev.pointerId); } catch (e) { /* ignore */ }
+        drag = { chip, x: ev.clientX, y: ev.clientY, ghost: null, over: null };
+      });
+      chip.addEventListener('pointermove', ev => {
+        if (!drag || drag.chip !== chip) return;
+        if (!drag.ghost) {
+          if (Math.hypot(ev.clientX - drag.x, ev.clientY - drag.y) < 8) return;
+          drag.ghost = el('div', 'zoo-word zoo-ghost', w.en);
+          document.body.appendChild(drag.ghost);
+          chip.classList.add('dragging');
+          select(null);
+        }
+        drag.ghost.style.left = ev.clientX + 'px';
+        drag.ghost.style.top = ev.clientY + 'px';
+        const over = tileAt(ev);
+        if (over !== drag.over) {
+          if (drag.over) drag.over.classList.remove('over');
+          if (over && !over.classList.contains('done')) over.classList.add('over');
+          drag.over = over;
+        }
+      });
+      const end = ev => {
+        if (!drag || drag.chip !== chip) return;
+        const d = drag; drag = null;
+        chip.classList.remove('dragging');
+        if (d.over) d.over.classList.remove('over');
+        if (d.ghost) { d.ghost.remove(); if (ev.type === 'pointerup') drop(chip, tileAt(ev)); }
+        else if (ev.type === 'pointerup') { sfx.tap(); select(selected === chip ? null : chip); speakEnglish(sayOf(w)); }
+      };
+      chip.addEventListener('pointerup', end);
+      chip.addEventListener('pointercancel', end);
+      bank.appendChild(chip);
+    });
+  };
+  return q;
+}
+
 function makeQuestion(item) {
+  if (item.modeId === 'u3-drag') return makeZooQuestion();
   if (item.modeId.startsWith('u3-')) return makeU3Question(item.modeId);
   const word = item.word;
   const modeId = item.modeId;
@@ -1555,7 +1687,7 @@ function startGame() {
   const topic = TOPICS.find(t => t.id === selectedTopic);
   const mode = modeById(selectedMode);
   document.getElementById('game-header-title').textContent = isU3Run
-    ? `🦁 יחידה 3 · אותיות וצלילים`
+    ? (u3Only ? `🦓 גוררים מילים אל החיות` : `🦁 יחידה 3 · אותיות וצלילים`)
     : isTestRun
     ? `📝 תרגול מבחן · ${EXERCISES_PER_GAME} תרגילים ואז 🫧`
     : `${topic.icon} ${topic.nameHe} · ${mode.nameHe}`;
@@ -1576,7 +1708,9 @@ function startTest() {
 }
 
 // Unit 3: 16 letter & sound questions with 25-second bubble games in the middle
-function startU3() {
+function startZoo() { startU3('u3-drag'); }
+function startU3(only) {
+  u3Only = typeof only === 'string' ? only : null;
   sfx.tap();
   isTestRun = false;
   isU3Run = true;
@@ -1624,6 +1758,29 @@ function showQuestion() {
     : roundText;
   const area = document.getElementById('question-area');
   area.innerHTML = '';
+  document.querySelectorAll('.zoo-ghost').forEach(g => g.remove());
+  if (q.custom) {
+    // A whole-board game (zoo drag & drop): it reports back when all words are placed
+    q.custom(area, (mistakes, missed) => {
+      if (currentQuestion !== q || isAnswered) return;
+      isAnswered = true;
+      totalAnswered++;
+      recentWords.push(...q.words);
+      if (mistakes === 0) {
+        correctCount++; streak++; bestStreak = Math.max(bestStreak, streak);
+        score += 10;
+        area.appendChild(el('div', 'feedback correct', '🎉 כל החיות קיבלו את המילה שלהן!'));
+      } else {
+        streak = 0;
+        missed.forEach(w => { if (!missedWords.some(x => x.en === w.en)) missedWords.push(w); });
+        area.appendChild(el('div', 'feedback correct', '👍 הצלחתם! בפעם הבאה בלי טעויות'));
+      }
+      sfx.win();
+      updateHud();
+      advanceTimer = setTimeout(nextQuestion, 1600);
+    });
+    return;
+  }
   area.appendChild(q.prompt);
 
   const grid = el('div', 'options-grid' + (q.three ? ' three' : ''));
@@ -1695,7 +1852,7 @@ function nextQuestion() {
   // Test practice: after every 4 exercises, 20 seconds of the bubble game
   // Unit 3: the same, 25 seconds, only in the middle of the run (not after the last exercise)
   const bubbleDue = isTestRun || (isU3Run && questionIndex + 1 < questionQueue.length);
-  if (bubbleDue && totalAnswered > 0 && totalAnswered % EXERCISES_PER_GAME === 0 && lastBubbleAt !== totalAnswered) {
+  if (bubbleDue && totalAnswered > 0 && totalAnswered % (isU3Run && u3Only ? ZOO_BOARDS / 2 : EXERCISES_PER_GAME) === 0 && lastBubbleAt !== totalAnswered) {
     lastBubbleAt = totalAnswered;
     const words = [];
     [...recentWords.slice(-EXERCISES_PER_GAME), ...shuffleArray([...(isU3Run ? U3_WORDS : TEST_WORDS)])].forEach(w => {
@@ -1953,7 +2110,7 @@ function showResults() {
 
   // Best score per topic
   store.best = store.best || {};
-  const bestKey = isU3Run ? 'u3-run' : selectedTopic;
+  const bestKey = isU3Run ? (u3Only || 'u3-run') : selectedTopic;
   const isRecord = score > 0 && score > (store.best[bestKey] || 0);
   if (isRecord) { store.best[bestKey] = score; saveStore(store); }
   document.getElementById('record-slot').innerHTML = isRecord ? `<div class="new-record">🏆 שיא חדש: ${score}!</div>` : '';
@@ -2012,6 +2169,7 @@ function launchConfetti() {
 // ============================================================
 document.getElementById('start-btn').addEventListener('click', () => { isTestRun = false; isU3Run = false; startGame(); });
 document.getElementById('u3-btn').addEventListener('click', startU3);
+document.getElementById('zoo-btn').addEventListener('click', startZoo);
 document.getElementById('test-btn').addEventListener('click', startTest);
 document.getElementById('results-test-btn').addEventListener('click', startTest);
 document.getElementById('home-btn').addEventListener('click', goHome);

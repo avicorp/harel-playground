@@ -538,6 +538,14 @@
     .options-grid.three .option-btn { padding-left: 6px; padding-right: 6px; }
     .feedback .en { direction: ltr; unicode-bidi: isolate; }
 
+    /* ===== Unit 2 test review ===== */
+    .t2-btn { background: linear-gradient(135deg, #3D9DF2, #1E63D6) !important; box-shadow: 0 6px 0 #164AA3 !important; }
+    .t2-read { direction: ltr; font-weight: 800; font-size: 3em; color: var(--primary); letter-spacing: 2px; }
+    .t2-scene { display: inline-flex; align-items: flex-end; gap: 2px; font-size: 2.6em; line-height: 1.1; }
+    .t2-scene small { font-size: 0.6em; }
+    .feedback .syl { direction: ltr; unicode-bidi: isolate; font-size: 1.15em; }
+    .feedback .syl b { color: var(--primary); text-decoration: underline; }
+
     /* ===== Zoo drag & drop: drag each word onto its animal ===== */
     .zoo-btn { margin-top: 10px; background: linear-gradient(135deg, #2ECC71, #1F9D55) !important; box-shadow: 0 6px 0 #167A40 !important; }
     .zoo-game { width: 100%; max-width: 520px; display: flex; flex-direction: column; align-items: center; touch-action: none; user-select: none; -webkit-user-select: none; }
@@ -639,7 +647,28 @@
     <div class="hero-sub">Learn English 3.0 — Unit 3 letter games + Test words + bubble game!</div>
   </div>
 
-  <section class="test-banner" id="test-banner">
+  <section class="test-banner t2-banner" id="t2-banner">
+    <div class="test-head">
+      <div class="test-icon">💪</div>
+      <div>
+        <div class="test-title">לומדים מהמבחן — יחידה 2</div>
+        <div class="test-sub">אותם סוגי תרגילים כמו במבחן, עם הסבר אחרי כל תשובה</div>
+      </div>
+    </div>
+    <div class="test-facts">
+      <div class="fact">👏 כמה הברות?</div>
+      <div class="fact">👂 צליל באמצע: <bdi>a</bdi> או <bdi>e</bdi></div>
+      <div class="fact">🔤 אות ראשונה</div>
+      <div class="fact">✏️ אות קטנה ליד גדולה</div>
+      <div class="fact">📖 קוראים מילה</div>
+      <div class="fact">🖼️ קוראים משפט</div>
+    </div>
+    <div class="test-actions">
+      <button class="test-btn t2-btn" id="t2-btn">💪 מתאמנים על תרגילי המבחן</button>
+    </div>
+  </section>
+
+  <section class="test-banner" id="test-banner" style="margin-top:16px">
     <div class="test-head">
       <div class="test-icon">📝</div>
       <div>
@@ -1058,6 +1087,137 @@ const U3_LAST = {                                                   // words wit
   Gorilla: 'a', Zebra: 'a', Banana: 'a', School: 'l', Elephant: 't', Cat: 't', Ant: 't', List: 't', Mat: 't', Test: 't',
   Bus: 's', Lion: 'n', Clown: 'n', Man: 'n', Hen: 'n', Lemon: 'n', Milk: 'k', Talk: 'k', Dog: 'g', Leg: 'g', Mad: 'd', Farm: 'm',
 };
+// ---------- UNIT 2 TEST REVIEW: the exercise types of the class test ----------
+const T2_MODES = [
+  { id: "t2-syll",  icon: "👏", nameHe: "כמה הברות?" },
+  { id: "t2-mid",   icon: "👂", nameHe: "צליל באמצע" },
+  { id: "t2-first", icon: "🔤", nameHe: "אות ראשונה" },
+  { id: "t2-small", icon: "✏️", nameHe: "אות קטנה" },
+  { id: "t2-read",  icon: "📖", nameHe: "קוראים מילה" },
+  { id: "t2-sent",  icon: "🖼️", nameHe: "קוראים משפט" },
+];
+// The types missed in the test come up more often
+const T2_PLAN = ["t2-syll", "t2-syll", "t2-syll", "t2-syll", "t2-mid", "t2-mid", "t2-mid", "t2-mid",
+                 "t2-first", "t2-first", "t2-first", "t2-small", "t2-small", "t2-small", "t2-read", "t2-sent"];
+const T2_LETTERS = ['a', 'b', 'c', 'e', 's', 't'];
+// Syllables: `syl` is the word split with dots
+const T2_SYLL = [
+  { emoji: "🌳", en: "Tree", he: "עץ", syl: "tree" },
+  { emoji: "🐱", en: "Cat", he: "חתול", syl: "cat" },
+  { emoji: "🛏️", en: "Bed", he: "מיטה", syl: "bed" },
+  { emoji: "🚌", en: "Bus", he: "אוטובוס", syl: "bus" },
+  { emoji: "📕", en: "Book", he: "ספר", syl: "book" },
+  { emoji: "⚽", en: "Ball", he: "כדור", syl: "ball" },
+  { emoji: "🐶", en: "Dog", he: "כלב", syl: "dog" },
+  { emoji: "🥚", en: "Egg", he: "ביצה", syl: "egg" },
+  { pic: "classroom", en: "Classroom", he: "כיתה", syl: "class·room" },
+  { emoji: "🍎", en: "Apple", he: "תפוח", syl: "ap·ple" },
+  { emoji: "🧑‍🏫", en: "Teacher", he: "מורה", syl: "tea·cher" },
+  { emoji: "✏️", en: "Pencil", he: "עיפרון", syl: "pen·cil" },
+  { emoji: "🪟", en: "Window", he: "חלון", syl: "win·dow" },
+  { emoji: "🐒", en: "Monkey", he: "קוף", syl: "mon·key" },
+  { emoji: "👶", en: "Baby", he: "תינוק", syl: "ba·by" },
+  { emoji: "🦓", en: "Zebra", he: "זברה", syl: "ze·bra" },
+  { emoji: "🐘", en: "Elephant", he: "פיל", syl: "el·e·phant" },
+  { emoji: "🍌", en: "Banana", he: "בננה", syl: "ba·na·na" },
+  { emoji: "🦘", en: "Kangaroo", he: "קנגורו", syl: "kan·ga·roo" },
+  { emoji: "🦍", en: "Gorilla", he: "גורילה", syl: "go·ril·la" },
+  { emoji: "☎️", en: "Telephone", he: "טלפון", syl: "tel·e·phone" },
+  { emoji: "🍅", en: "Tomato", he: "עגבנייה", syl: "to·ma·to" },
+  { emoji: "☂️", en: "Umbrella", he: "מטרייה", syl: "um·brel·la" },
+];
+// Short words with /a/ or /e/ in the middle (also used for reading)
+const T2_CVC = [
+  { emoji: "🎒", en: "Bag", he: "תיק" }, { emoji: "🐱", en: "Cat", he: "חתול" }, { emoji: "🦇", en: "Bat", he: "עטלף" },
+  { emoji: "🎩", en: "Hat", he: "כובע" }, { emoji: "👨", en: "Man", he: "איש" }, { emoji: "🗺️", en: "Map", he: "מפה" },
+  { emoji: "🚐", en: "Van", he: "טנדר" }, { emoji: "🐀", en: "Rat", he: "עכברוש" }, { emoji: "😢", en: "Sad", he: "עצוב" },
+  { emoji: "🧢", en: "Cap", he: "כובע מצחייה" }, { emoji: "🍳", en: "Pan", he: "מחבת" },
+  { emoji: "🛏️", en: "Bed", he: "מיטה" }, { emoji: "🖊️", en: "Pen", he: "עט" }, { emoji: "🐔", en: "Hen", he: "תרנגולת" },
+  { emoji: "🔟", en: "Ten", he: "עשר" }, { emoji: "🦵", en: "Leg", he: "רגל" }, { emoji: "🥅", en: "Net", he: "רשת" },
+  { emoji: "🕸️", en: "Web", he: "קורי עכביש" }, { color: "red", en: "Red", he: "אדום" },
+];
+const T2_FIRST = [
+  { emoji: "🍎", en: "Apple", he: "תפוח" }, { emoji: "🐜", en: "Ant", he: "נמלה" }, { emoji: "🐊", en: "Alligator", he: "תנין" },
+  { emoji: "🚌", en: "Bus", he: "אוטובוס" }, { emoji: "🎒", en: "Bag", he: "תיק" }, { emoji: "⚽", en: "Ball", he: "כדור" },
+  { emoji: "🛏️", en: "Bed", he: "מיטה" }, { emoji: "🍌", en: "Banana", he: "בננה" }, { emoji: "🦇", en: "Bat", he: "עטלף" },
+  { emoji: "🐱", en: "Cat", he: "חתול" }, { emoji: "🤡", en: "Clown", he: "ליצן" }, { emoji: "🎂", en: "Cake", he: "עוגה" },
+  { emoji: "🥚", en: "Egg", he: "ביצה" }, { emoji: "🐘", en: "Elephant", he: "פיל" },
+  { emoji: "🏫", en: "School", he: "בית ספר" }, { emoji: "🐍", en: "Snake", he: "נחש" }, { emoji: "✂️", en: "Scissors", he: "מספריים" },
+  { emoji: "😢", en: "Sad", he: "עצוב" }, { emoji: "⭐", en: "Star", he: "כוכב" }, { emoji: "☀️", en: "Sun", he: "שמש" },
+  { emoji: "🗣️", en: "Talk", he: "לדבר" }, { emoji: "🧑‍🏫", en: "Teacher", he: "מורה" }, { emoji: "🌳", en: "Tree", he: "עץ" },
+  { emoji: "📝", en: "Test", he: "מבחן" }, { emoji: "🔟", en: "Ten", he: "עשר" }, { emoji: "🐯", en: "Tiger", he: "נמר" },
+];
+const T2_SITTERS = ["Cat", "Bat", "Rat", "Hen", "Man"];   // "A cat sat."
+const T2_WORDS = [...T2_SYLL, ...T2_CVC, ...T2_FIRST];
+
+function makeT2Question(modeId) {
+  const prompt = el('div', 'prompt-card');
+  const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+  const enTag = t => `<span class="en">${t}</span>`;
+  const opt = (key, text) => ({ key, html: `<span class="option-text letter">${text}</span>` });
+  let word, key, options, autoSpeak = () => {}, explain, three = false, say;
+
+  if (modeId === 't2-syll') {
+    // Test exercise 1: listen and circle the number of syllables
+    const n = pick([1, 2, 3]);
+    word = pick(T2_SYLL.filter(w => w.syl.split('·').length === n));
+    key = String(n); three = true;
+    prompt.innerHTML = `${visualHtml(word, 'prompt')}<div class="prompt-question">כמה הברות יש במילה?<br>אומרים לאט ומוחאים כף 👏 על כל חלק</div>`;
+    prompt.appendChild(speakerButton(sayOf(word), 'en', 'speaker-btn', 'Listen'));
+    autoSpeak = () => speakEnglish(sayOf(word));
+    options = ['1', '2', '3'].map(k => opt(k, k));
+    explain = `<span class="syl">${word.syl.split('·').join(' · ')}</span> ${'👏'.repeat(n)} = ${n === 1 ? 'הברה אחת' : n + ' הברות'}`;
+  } else if (modeId === 't2-mid') {
+    // Test exercise 2: the sound in the middle of the word, /a/ or /e/
+    word = pick(T2_CVC);
+    key = word.en[1];
+    prompt.innerHTML = `${visualHtml(word, 'prompt')}<div class="prompt-question">איזה צליל שומעים <u>באמצע</u> המילה?<br>בוחרים רק אחד!</div>`;
+    prompt.appendChild(speakerButton(sayOf(word), 'en', 'speaker-btn', 'Listen'));
+    autoSpeak = () => speakEnglish(sayOf(word));
+    options = [opt('a', '/a/'), opt('e', '/e/')];
+    explain = `<span class="syl">${word.en[0].toLowerCase()}<b>${key}</b>${word.en.slice(2)}</span> (${word.he}) — באמצע שומעים ${enTag('/' + key + '/')} ${key === 'a' ? 'כמו אַ' : 'כמו אֶ'}`;
+  } else if (modeId === 't2-first') {
+    // Test exercise 3: the letter that makes the sound at the START of the word
+    word = pick(T2_FIRST);
+    key = word.en[0].toLowerCase();
+    const upper = Math.random() < 0.5;
+    prompt.innerHTML = `${visualHtml(word, 'prompt')}<div class="prompt-question">איזו אות משמיעה את הצליל <u>בתחילת</u> המילה?</div>`;
+    prompt.appendChild(speakerButton(sayOf(word), 'en', 'speaker-btn', 'Listen'));
+    autoSpeak = () => speakEnglish(sayOf(word));
+    options = shuffleArray([key, ...sample(T2_LETTERS.filter(l => l !== key), 3)]).map(l => opt(l, upper ? l.toUpperCase() : l));
+    explain = `<span class="syl"><b>${word.en[0]}</b>${word.en.slice(1)}</span> (${word.he}) מתחילה בצליל של ${enTag(pairOf(key))}`;
+  } else if (modeId === 't2-small') {
+    // Test exercise 4: the small letter next to the capital letter (b / d / a are easy to mix up)
+    key = pick(T2_LETTERS);
+    word = pick(T2_FIRST.filter(w => w.en[0].toLowerCase() === key));
+    prompt.innerHTML = `<div class="u3-big-letter">${key.toUpperCase()}</div><div class="prompt-question">מהי האות <u>הקטנה</u> של האות הגדולה הזו?</div>`;
+    const confusers = { a: ['b', 'd', 'e'], b: ['d', 'a', 'p'], t: ['d', 'f', 'l'], e: ['d', 'a', 'c'], c: ['e', 'a', 's'], s: ['c', 'e', 'a'] };
+    options = shuffleArray([key, ...confusers[key]]).map(l => opt(l, l));
+    explain = `${enTag(key.toUpperCase())} גדולה ← ${enTag(key)} קטנה, כמו ב-${enTag(word.en)} ${word.emoji || ''}`;
+    say = `${key.toUpperCase()}. ${word.en}`;
+  } else if (modeId === 't2-read') {
+    // Test exercise 5: read the word and find its picture (no sound before answering!)
+    word = pick(T2_CVC.filter(w => w.emoji));
+    key = word.en; three = true;
+    const others = sample(T2_CVC.filter(w => w.emoji && w.en !== word.en && w.emoji !== word.emoji), 2);
+    prompt.innerHTML = `<div class="t2-read">${word.en.toLowerCase()}</div><div class="prompt-question">קוראים לבד את המילה — איזו תמונה מתאימה?</div>`;
+    options = shuffleArray([word, ...others]).map(o => ({ key: o.en, cls: 'pic-only', html: visualHtml(o, 'option') }));
+    explain = `<span class="syl">${word.en.toLowerCase().split('').join(' · ')}</span> → ${enTag(word.en.toLowerCase())} = ${word.he}`;
+  } else {
+    // Test exercise 6: read the sentence and choose the picture that shows it
+    const names = sample(T2_SITTERS, 3);
+    const who = n => T2_CVC.find(w => w.en === n);
+    word = who(names[0]);
+    key = word.en; three = true;
+    prompt.innerHTML = `<div class="t2-read">A ${word.en.toLowerCase()} sat.</div><div class="prompt-question">קוראים לבד את המשפט — איזו תמונה מתאימה?</div>`;
+    options = shuffleArray(names).map(n => ({ key: n, cls: 'pic-only', html: `<span class="t2-scene">${who(n).emoji}<small>🪑</small></span>` }));
+    explain = `${enTag('A ' + word.en.toLowerCase() + ' sat.')} = ה${word.he} ישב/ה`;
+    say = `A ${word.en} sat.`;
+  }
+  return { key, prompt, autoSpeak, word, modeId, options, explain, three: three && options.length === 3,
+           answerEn: word.en, answerSay: say || sayOf(word), answerHe: word.he };
+}
+
 const sndOf = w => w.snd || w.en[0].toLowerCase();
 const pairOf = l => l.toUpperCase() + l;
 
@@ -1180,7 +1340,7 @@ const MODES = [
 ];
 // Mixed mode: every question is a random one of the 4 games (like the real test)
 const MIX_MODE = { id: "mix", icon: "🎲", nameHe: "מעורב — כמו במבחן", descHe: "כל שאלה היא משחק אחר: שומעים, תמונה, מילה, עברית או אות חסרה" };
-const modeById = id => MODES.find(m => m.id === id) || U3_MODES.find(m => m.id === id) || MIX_MODE;
+const modeById = id => MODES.find(m => m.id === id) || U3_MODES.find(m => m.id === id) || T2_MODES.find(m => m.id === id) || MIX_MODE;
 
 const WORDS_PER_ROUND = 10;
 const ROUND_OPTIONS = [1, 3, 5];
@@ -1426,6 +1586,7 @@ function refreshSelections() {
 // A queue item is { word, modeId }. In mixed mode each word gets a random game type.
 function buildPool() {
   if (isTestRun) return pickTestQuestions();
+  if (isU3Run && u3Only === 't2') return shuffleArray(T2_PLAN.map(modeId => ({ word: null, modeId })));
   if (isU3Run && u3Only) return Array.from({ length: ZOO_BOARDS }, () => ({ word: null, modeId: u3Only }));
   if (isU3Run) {
     const items = [];
@@ -1610,6 +1771,7 @@ function makeZooQuestion() {
 
 function makeQuestion(item) {
   if (item.modeId === 'u3-drag') return makeZooQuestion();
+  if (item.modeId.startsWith('t2-')) return makeT2Question(item.modeId);
   if (item.modeId.startsWith('u3-')) return makeU3Question(item.modeId);
   const word = item.word;
   const modeId = item.modeId;
@@ -1687,7 +1849,7 @@ function startGame() {
   const topic = TOPICS.find(t => t.id === selectedTopic);
   const mode = modeById(selectedMode);
   document.getElementById('game-header-title').textContent = isU3Run
-    ? (u3Only ? `🦓 גוררים מילים אל החיות` : `🦁 יחידה 3 · אותיות וצלילים`)
+    ? (u3Only === 't2' ? `💪 לומדים מהמבחן · יחידה 2` : u3Only ? `🦓 גוררים מילים אל החיות` : `🦁 יחידה 3 · אותיות וצלילים`)
     : isTestRun
     ? `📝 תרגול מבחן · ${EXERCISES_PER_GAME} תרגילים ואז 🫧`
     : `${topic.icon} ${topic.nameHe} · ${mode.nameHe}`;
@@ -1709,6 +1871,8 @@ function startTest() {
 
 // Unit 3: 16 letter & sound questions with 25-second bubble games in the middle
 function startZoo() { startU3('u3-drag'); }
+// Unit 2 test review: 16 questions in the test's own exercise types, bubble games in the middle
+function startT2() { startU3('t2'); }
 function startU3(only) {
   u3Only = typeof only === 'string' ? only : null;
   sfx.tap();
@@ -1852,10 +2016,10 @@ function nextQuestion() {
   // Test practice: after every 4 exercises, 20 seconds of the bubble game
   // Unit 3: the same, 25 seconds, only in the middle of the run (not after the last exercise)
   const bubbleDue = isTestRun || (isU3Run && questionIndex + 1 < questionQueue.length);
-  if (bubbleDue && totalAnswered > 0 && totalAnswered % (isU3Run && u3Only ? ZOO_BOARDS / 2 : EXERCISES_PER_GAME) === 0 && lastBubbleAt !== totalAnswered) {
+  if (bubbleDue && totalAnswered > 0 && totalAnswered % (isU3Run && u3Only === 'u3-drag' ? ZOO_BOARDS / 2 : EXERCISES_PER_GAME) === 0 && lastBubbleAt !== totalAnswered) {
     lastBubbleAt = totalAnswered;
     const words = [];
-    [...recentWords.slice(-EXERCISES_PER_GAME), ...shuffleArray([...(isU3Run ? U3_WORDS : TEST_WORDS)])].forEach(w => {
+    [...recentWords.slice(-EXERCISES_PER_GAME), ...shuffleArray([...(u3Only === 't2' && isU3Run ? T2_CVC.filter(w => w.emoji) : isU3Run ? U3_WORDS : TEST_WORDS)])].forEach(w => {
       if (words.length < 4 && !words.some(x => x.en === w.en)) words.push(w);
     });
     startBubbleGame(words, () => { questionIndex++; showQuestion(); }, isU3Run ? U3_BUBBLE_SECONDS : BUBBLE_SECONDS);
@@ -2096,7 +2260,8 @@ function showResults() {
   } else if (totalAnswered > 0) {
     review.appendChild(el('div', 'review-box clean', '✨ אפס טעויות! כל המילים נכונות!'));
   }
-  if (isU3Run) subtitle = pct >= 0.9 ? 'אלופי האותיות והצלילים! 🦁' : pct >= 0.7 ? 'יופי! עוד סיבוב ותהיו אלופים!' : 'נסו שוב — מקשיבים טוב לצלילים!';
+  if (isU3Run && u3Only === 't2') subtitle = pct >= 0.9 ? 'מוכנים למבחן הבא! 💪' : pct >= 0.7 ? 'יפה מאוד! עוד סיבוב וזה יושב' : 'עוד סיבוב — קוראים את ההסבר אחרי כל תשובה';
+  else if (isU3Run) subtitle = pct >= 0.9 ? 'אלופי האותיות והצלילים! 🦁' : pct >= 0.7 ? 'יופי! עוד סיבוב ותהיו אלופים!' : 'נסו שוב — מקשיבים טוב לצלילים!';
   document.getElementById('results-test-btn').style.display = isTestRun ? '' : 'none';
 
   document.getElementById('results-emoji').textContent = emoji;
@@ -2170,6 +2335,7 @@ function launchConfetti() {
 document.getElementById('start-btn').addEventListener('click', () => { isTestRun = false; isU3Run = false; startGame(); });
 document.getElementById('u3-btn').addEventListener('click', startU3);
 document.getElementById('zoo-btn').addEventListener('click', startZoo);
+document.getElementById('t2-btn').addEventListener('click', startT2);
 document.getElementById('test-btn').addEventListener('click', startTest);
 document.getElementById('results-test-btn').addEventListener('click', startTest);
 document.getElementById('home-btn').addEventListener('click', goHome);
